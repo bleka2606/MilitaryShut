@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -51,7 +52,18 @@ namespace MilitaryShut
 
         private void pictureBox2_Click(object sender, EventArgs e)
         {
+            
+        }
 
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            string picture = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Picture");
+
+            pictureBox1.Image = Image.FromFile(Path.Combine(picture, "images (1).png"));
+
+            pictureBox2.Image = Image.FromFile(Path.Combine(picture, "1st_Azov_Corps_Insignia_-_First_Version (1).png"));
+
+            pictureBox3.Image = Image.FromFile(Path.Combine(picture, "425 (1).jpg"));
         }
     }
 }
