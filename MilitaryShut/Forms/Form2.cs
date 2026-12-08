@@ -1,8 +1,10 @@
-﻿using System;
+﻿using MilitaryShut.Forms;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -17,9 +19,46 @@ namespace MilitaryShut
             InitializeComponent();
         }
 
-        private void button2_Click(object sender, EventArgs e)
+        private void button2_Click(object sender, EventArgs e) //shops
+        {
+            Shop newForm = new Shop();
+            newForm.Show();
+            
+        }
+
+        private void progressBar3_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void progressBar2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button3_Click(object sender, EventArgs e) //Upgrade
+        {
+            Upgrade newForm = new Upgrade();
+            newForm.Show();
+        }
+
+        private void war_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void pictureBox1_Click(object sender, EventArgs e)
+        {
+            string picture = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Picture");
+
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+
+            pictureBox1.Image = Image.FromFile(Path.Combine(picture, "images (1).png"));
         }
     }
 }

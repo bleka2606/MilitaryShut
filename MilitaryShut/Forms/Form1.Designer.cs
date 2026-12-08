@@ -53,7 +53,7 @@
             // 
             // button2
             // 
-            this.button2.Location = new System.Drawing.Point(171, 246);
+            this.button2.Location = new System.Drawing.Point(212, 246);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(154, 105);
             this.button2.TabIndex = 1;
@@ -63,7 +63,7 @@
             // 
             // button3
             // 
-            this.button3.Location = new System.Drawing.Point(394, 379);
+            this.button3.Location = new System.Drawing.Point(416, 379);
             this.button3.Name = "button3";
             this.button3.Size = new System.Drawing.Size(154, 105);
             this.button3.TabIndex = 2;
@@ -94,18 +94,18 @@
             // pictureBox3
             // 
             this.pictureBox3.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox3.Image")));
-            this.pictureBox3.Location = new System.Drawing.Point(331, 85);
+            this.pictureBox3.Location = new System.Drawing.Point(394, 94);
             this.pictureBox3.Name = "pictureBox3";
-            this.pictureBox3.Size = new System.Drawing.Size(279, 279);
+            this.pictureBox3.Size = new System.Drawing.Size(202, 279);
             this.pictureBox3.TabIndex = 6;
             this.pictureBox3.TabStop = false;
             // 
             // pictureBox2
             // 
             this.pictureBox2.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox2.Image")));
-            this.pictureBox2.Location = new System.Drawing.Point(199, 72);
+            this.pictureBox2.Location = new System.Drawing.Point(212, 38);
             this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(90, 168);
+            this.pictureBox2.Size = new System.Drawing.Size(154, 211);
             this.pictureBox2.TabIndex = 7;
             this.pictureBox2.TabStop = false;
             this.pictureBox2.Click += new System.EventHandler(this.pictureBox2_Click);
