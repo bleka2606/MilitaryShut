@@ -59,6 +59,10 @@ namespace MilitaryShut
         {
             string picture = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Picture");
 
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox2.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox3.SizeMode = PictureBoxSizeMode.Zoom;
+
             pictureBox1.Image = Image.FromFile(Path.Combine(picture, "images (1).png"));
 
             pictureBox2.Image = Image.FromFile(Path.Combine(picture, "1st_Azov_Corps_Insignia_-_First_Version (1).png"));
