@@ -63,57 +63,64 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Entities\Enemy.cs" />
-    <Compile Include="Entities\Entity.cs" />
-    <Compile Include="Entities\Player.cs" />
-    <Compile Include="Forms\Form1.cs">
+    <Compile Include="Stucture\Entities\Brigades\DroneBrigade.cs" />
+    <Compile Include="Stucture\Entities\Brigades\PlaneBrigade.cs" />
+    <Compile Include="Stucture\Entities\Brigades\StormTroopers.cs" />
+    <Compile Include="Stucture\Entities\Brigades\TankBrigade.cs" />
+    <Compile Include="Stucture\Entities\Enemy.cs" />
+    <Compile Include="Stucture\Entities\Entity.cs" />
+    <Compile Include="Stucture\Entities\Log.cs" />
+    <Compile Include="Stucture\Entities\Player.cs" />
+    <Compile Include="Stucture\GameEngine.cs" />
+    <Compile Include="Stucture\Services\ShopService.cs" />
+    <Compile Include="UI\Forms\Form1.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\Form1.Designer.cs">
+    <Compile Include="UI\Forms\Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\Form2.cs">
+    <Compile Include="UI\Forms\Form2.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\Form2.Designer.cs">
+    <Compile Include="UI\Forms\Form2.Designer.cs">
       <DependentUpon>Form2.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\Form3.cs">
+    <Compile Include="UI\Forms\Form3.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\Form3.Designer.cs">
+    <Compile Include="UI\Forms\Form3.Designer.cs">
       <DependentUpon>Form3.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\Form4.cs">
+    <Compile Include="UI\Forms\Form4.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\Form4.Designer.cs">
+    <Compile Include="UI\Forms\Form4.Designer.cs">
       <DependentUpon>Form4.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\Shop.cs">
+    <Compile Include="UI\Forms\Shop.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\Shop.Designer.cs">
+    <Compile Include="UI\Forms\Shop.Designer.cs">
       <DependentUpon>Shop.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\Upgrade.cs">
+    <Compile Include="UI\Forms\Upgrade.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\Upgrade.Designer.cs">
+    <Compile Include="UI\Forms\Upgrade.Designer.cs">
       <DependentUpon>Upgrade.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <EmbeddedResource Include="Forms\Form1.resx">
+    <EmbeddedResource Include="UI\Forms\Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Form2.resx">
+    <EmbeddedResource Include="UI\Forms\Form2.resx">
       <DependentUpon>Form2.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Form3.resx">
+    <EmbeddedResource Include="UI\Forms\Form3.resx">
       <DependentUpon>Form3.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Form4.resx">
+    <EmbeddedResource Include="UI\Forms\Form4.resx">
       <DependentUpon>Form4.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
@@ -139,13 +146,13 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Picture\1st_Azov_Corps_Insignia_-_First_Version %281%29.png">
+    <Content Include="UI\Picture\1st_Azov_Corps_Insignia_-_First_Version %281%29.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Picture\425 %281%29.jpg">
+    <Content Include="UI\Picture\425 %281%29.jpg">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Picture\images %281%29.png">
+    <Content Include="UI\Picture\images %281%29.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
@@ -161,8 +168,6 @@
       <Install>false</Install>
     </BootstrapperPackage>
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Services\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
