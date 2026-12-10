@@ -63,10 +63,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Stucture\Entities\Brigades\DroneBrigade.cs" />
-    <Compile Include="Stucture\Entities\Brigades\PlaneBrigade.cs" />
-    <Compile Include="Stucture\Entities\Brigades\StormTroopers.cs" />
-    <Compile Include="Stucture\Entities\Brigades\TankBrigade.cs" />
     <Compile Include="Stucture\Entities\Enemy.cs" />
     <Compile Include="Stucture\Entities\Entity.cs" />
     <Compile Include="Stucture\Entities\Log.cs" />

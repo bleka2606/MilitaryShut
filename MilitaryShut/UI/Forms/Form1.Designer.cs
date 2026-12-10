@@ -43,9 +43,10 @@
             // 
             // button1
             // 
-            this.button1.Location = new System.Drawing.Point(12, 379);
+            this.button1.Location = new System.Drawing.Point(16, 466);
+            this.button1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(154, 105);
+            this.button1.Size = new System.Drawing.Size(205, 129);
             this.button1.TabIndex = 0;
             this.button1.Text = "3 Армійський Корпус ";
             this.button1.UseVisualStyleBackColor = true;
@@ -53,9 +54,10 @@
             // 
             // button2
             // 
-            this.button2.Location = new System.Drawing.Point(212, 246);
+            this.button2.Location = new System.Drawing.Point(283, 303);
+            this.button2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(154, 105);
+            this.button2.Size = new System.Drawing.Size(205, 129);
             this.button2.TabIndex = 1;
             this.button2.Text = "1 Корпус НГУ Азов";
             this.button2.UseVisualStyleBackColor = true;
@@ -63,9 +65,10 @@
             // 
             // button3
             // 
-            this.button3.Location = new System.Drawing.Point(416, 379);
+            this.button3.Location = new System.Drawing.Point(555, 466);
+            this.button3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(154, 105);
+            this.button3.Size = new System.Drawing.Size(205, 129);
             this.button3.TabIndex = 2;
             this.button3.Text = "425-й окремий штурмовий полк Скеля";
             this.button3.UseVisualStyleBackColor = true;
@@ -73,9 +76,10 @@
             // 
             // textBox1
             // 
-            this.textBox1.Location = new System.Drawing.Point(32, 12);
+            this.textBox1.Location = new System.Drawing.Point(43, 15);
+            this.textBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(293, 20);
+            this.textBox1.Size = new System.Drawing.Size(389, 22);
             this.textBox1.TabIndex = 3;
             this.textBox1.Text = "\r\nБажаю Здоровя! Виберіть за кого ви підпишете конракт!";
             this.textBox1.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
@@ -85,36 +89,39 @@
             this.pictureBox1.ErrorImage = ((System.Drawing.Image)(resources.GetObject("pictureBox1.ErrorImage")));
             this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
             this.pictureBox1.InitialImage = ((System.Drawing.Image)(resources.GetObject("pictureBox1.InitialImage")));
-            this.pictureBox1.Location = new System.Drawing.Point(12, 81);
+            this.pictureBox1.Location = new System.Drawing.Point(16, 100);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(153, 279);
+            this.pictureBox1.Size = new System.Drawing.Size(204, 343);
             this.pictureBox1.TabIndex = 4;
             this.pictureBox1.TabStop = false;
             // 
             // pictureBox3
             // 
             this.pictureBox3.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox3.Image")));
-            this.pictureBox3.Location = new System.Drawing.Point(394, 94);
+            this.pictureBox3.Location = new System.Drawing.Point(525, 116);
+            this.pictureBox3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pictureBox3.Name = "pictureBox3";
-            this.pictureBox3.Size = new System.Drawing.Size(202, 279);
+            this.pictureBox3.Size = new System.Drawing.Size(269, 343);
             this.pictureBox3.TabIndex = 6;
             this.pictureBox3.TabStop = false;
             // 
             // pictureBox2
             // 
             this.pictureBox2.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox2.Image")));
-            this.pictureBox2.Location = new System.Drawing.Point(212, 38);
+            this.pictureBox2.Location = new System.Drawing.Point(283, 45);
+            this.pictureBox2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(154, 211);
+            this.pictureBox2.Size = new System.Drawing.Size(205, 260);
             this.pictureBox2.TabIndex = 7;
             this.pictureBox2.TabStop = false;
             this.pictureBox2.Click += new System.EventHandler(this.pictureBox2_Click);
             // 
             // Form1
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(615, 508);
+            this.ClientSize = new System.Drawing.Size(820, 625);
             this.Controls.Add(this.pictureBox2);
             this.Controls.Add(this.pictureBox3);
             this.Controls.Add(this.pictureBox1);
@@ -122,6 +129,7 @@
             this.Controls.Add(this.button3);
             this.Controls.Add(this.button2);
             this.Controls.Add(this.button1);
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "Form1";
             this.Text = "Form1";
             this.Load += new System.EventHandler(this.Form1_Load);
