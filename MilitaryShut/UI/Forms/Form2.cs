@@ -1,4 +1,5 @@
 ﻿using MilitaryShut.Forms;
+using MilitaryShut.UI.Forms;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -17,6 +18,8 @@ namespace MilitaryShut
         public Form2()
         {
             InitializeComponent();
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            this.FormClosed += (s, e) => Application.Exit();
         }
 
         private void button2_Click(object sender, EventArgs e) //shops
@@ -26,16 +29,10 @@ namespace MilitaryShut
             
         }
 
-        private void progressBar3_Click(object sender, EventArgs e)
+        private void progressBar1_Click(object sender, EventArgs e) //lvl,XP
         {
 
-        }
-
-        private void progressBar2_Click(object sender, EventArgs e)
-        {
-
-        }
-
+        }        
         private void button3_Click(object sender, EventArgs e) //Upgrade
         {
             Upgrade newForm = new Upgrade();
@@ -44,7 +41,8 @@ namespace MilitaryShut
 
         private void war_Click(object sender, EventArgs e)
         {
-
+            War newForm = new War();
+            newForm.Show();
         }
 
         private void label1_Click(object sender, EventArgs e)
@@ -52,13 +50,13 @@ namespace MilitaryShut
 
         }
 
-        private void pictureBox1_Click(object sender, EventArgs e)
+        private void pictureBox1_Load(object sender, EventArgs e)
         {
-            string picture = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Picture");
-
-            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
-
+            string picture = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "UI", "Picture");
+      
             pictureBox1.Image = Image.FromFile(Path.Combine(picture, "images (1).png"));
         }
+
+       
     }
 }
