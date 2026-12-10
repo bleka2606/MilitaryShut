@@ -16,6 +16,7 @@ namespace MilitaryShut
         public Form1()
         {
             InitializeComponent();
+            this.FormClosed += (s, e) => Application.Exit();
         }
 
         private void textBox1_TextChanged(object sender, EventArgs e)
@@ -57,7 +58,7 @@ namespace MilitaryShut
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            string picture = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Picture");
+            string picture = Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"UI", "Picture");
 
             pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox2.SizeMode = PictureBoxSizeMode.Zoom;
