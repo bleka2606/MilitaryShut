@@ -63,10 +63,50 @@ namespace MilitaryShut.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap HealthIcon {
+        internal static System.Drawing.Bitmap _1gvardiuckabrugada {
             get {
-                object obj = ResourceManager.GetObject("HealthIcon", resourceCulture);
+                object obj = ResourceManager.GetObject("1gvardiuckabrugada", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap _1st_Azov_Corps_Insignia___First_Version__1_ {
+            get {
+                object obj = ResourceManager.GetObject("1st_Azov_Corps_Insignia_-_First_Version (1)", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap _425__1_ {
+            get {
+                object obj = ResourceManager.GetObject("425 (1)", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap BackGround {
+            get {
+                object obj = ResourceManager.GetObject("BackGround", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        internal static byte[] DiaryOfAn8BitMage_lYDD {
+            get {
+                object obj = ResourceManager.GetObject("DiaryOfAn8BitMage-lYDD", resourceCulture);
+                return ((byte[])(obj));
             }
         }
         
@@ -83,9 +123,9 @@ namespace MilitaryShut.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap HP {
+        internal static System.Drawing.Bitmap images__1_ {
             get {
-                object obj = ResourceManager.GetObject("HP", resourceCulture);
+                object obj = ResourceManager.GetObject("images (1)", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -93,9 +133,9 @@ namespace MilitaryShut.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap HP1 {
+        internal static System.Drawing.Bitmap MillitaryShutLogo {
             get {
-                object obj = ResourceManager.GetObject("HP1", resourceCulture);
+                object obj = ResourceManager.GetObject("MillitaryShutLogo", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -103,9 +143,39 @@ namespace MilitaryShut.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Xp {
+        internal static System.Drawing.Bitmap MovementIcon {
             get {
-                object obj = ResourceManager.GetObject("Xp", resourceCulture);
+                object obj = ResourceManager.GetObject("MovementIcon", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap PointIcon {
+            get {
+                object obj = ResourceManager.GetObject("PointIcon", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap StenghtIcon {
+            get {
+                object obj = ResourceManager.GetObject("StenghtIcon", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap XP_Placeholder {
+            get {
+                object obj = ResourceManager.GetObject("XP_Placeholder", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

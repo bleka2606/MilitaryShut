@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MilitaryShut.Stucture.Services;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -16,7 +17,9 @@ namespace MilitaryShut
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Form1());
+
+            SceneManager.OpenForm(new Form1());
+            Application.Run();
         }
     }
 }

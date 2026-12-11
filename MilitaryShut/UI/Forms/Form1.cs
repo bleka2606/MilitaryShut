@@ -1,10 +1,13 @@
-﻿using System;
+﻿using MilitaryShut.Stucture.Services;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Drawing.Text;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -13,44 +16,27 @@ namespace MilitaryShut
 {
     public partial class Form1 : Form
     {
+
         public Form1()
         {
             InitializeComponent();
-            this.FormClosed += (s, e) => Application.Exit();
-        }
-
-        private void textBox1_TextChanged(object sender, EventArgs e)
-        {
-            textBox1.Text = "Бажаю Здоровя! Виберіть за кого ви підпишете конракт!";
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
-            Form2 newForm = new Form2();
-            newForm.Show();
-            this.Hide();
+            SceneManager.OpenForm(new Form2());
         }
         
-
         private void button2_Click(object sender, EventArgs e)
         {
-            Form3 newForm = new Form3();
-            newForm.Show();
-            this.Hide();
+            SceneManager.OpenForm(new Form3());
         }
 
         private void button3_Click(object sender, EventArgs e)
         {
-            Form4 newForm = new Form4();
-            newForm.Show();
-            this.Hide();
+            SceneManager.OpenForm(new Form4());
         }
-        private void Form1_FormClosed(object sender, FormClosedEventArgs e)
-        {
-            Application.Exit();
-
-        }
-
+        
         private void pictureBox2_Click(object sender, EventArgs e)
         {
             
@@ -69,6 +55,11 @@ namespace MilitaryShut
             pictureBox2.Image = Image.FromFile(Path.Combine(picture, "1st_Azov_Corps_Insignia_-_First_Version (1).png"));
 
             pictureBox3.Image = Image.FromFile(Path.Combine(picture, "425 (1).jpg"));
+        }
+
+        private void Form1_FormClosed_1(object sender, FormClosedEventArgs e)
+        {
+            Application.Exit();
         }
     }
 }

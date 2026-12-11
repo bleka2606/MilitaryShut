@@ -25,14 +25,22 @@ namespace MilitaryShut.UI.Forms
 
         private void War_Load(object sender, EventArgs e)
         {
-            string picture = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "UI", "Picture");
 
-            pictureBox1.Image = Image.FromFile(Path.Combine(picture, "images (1).png"));
-            pictureBox2.Image = Image.FromFile(Path.Combine(picture, "HP.png"));
-            pictureBox3.Image = Image.FromFile(Path.Combine(picture, "XP.png"));
-            pictureBox4.Image = Image.FromFile(Path.Combine(picture, "1gvardiuckabrugada.png"));
-            pictureBox5.Image = Image.FromFile(Path.Combine(picture, "HP.png"));
-            pictureBox6.Image = Image.FromFile(Path.Combine(picture, "XP.png"));
+        }
+
+        private void pictureBox1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void pnlHealthBar_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }

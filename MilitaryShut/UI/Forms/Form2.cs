@@ -1,4 +1,5 @@
 ﻿using MilitaryShut.Forms;
+using MilitaryShut.Stucture.Services;
 using MilitaryShut.UI.Forms;
 using System;
 using System.Collections.Generic;
@@ -18,32 +19,27 @@ namespace MilitaryShut
         public Form2()
         {
             InitializeComponent();
-            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
-            this.FormClosed += (s, e) => Application.Exit();
         }
 
-        private void button2_Click(object sender, EventArgs e) //shops
+        private void button2_Click(object sender, EventArgs e)
         {
-            Shop newForm = new Shop();
-            newForm.Show();
-            
+            SceneManager.OpenForm(new Shop());
         }
 
-        private void progressBar1_Click(object sender, EventArgs e) //lvl,XP
+        private void progressBar1_Click(object sender, EventArgs e)
         {
-
+            SceneManager.OpenForm(new Upgrade());
         }        
-        private void button3_Click(object sender, EventArgs e) //Upgrade
+        private void button3_Click(object sender, EventArgs e)
         {
-            Upgrade newForm = new Upgrade();
-            newForm.Show();
+            SceneManager.OpenForm(new Upgrade());
         }
 
         private void war_Click(object sender, EventArgs e)
         {
-            War newForm = new War();
-            newForm.Show();
+            SceneManager.OpenForm(new War());
         }
+            
 
         private void label1_Click(object sender, EventArgs e)
         {
@@ -52,11 +48,11 @@ namespace MilitaryShut
 
         private void pictureBox1_Load(object sender, EventArgs e)
         {
-            string picture = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "UI", "Picture");
-      
-            pictureBox1.Image = Image.FromFile(Path.Combine(picture, "images (1).png"));
         }
 
-       
+        private void button1_Click(object sender, EventArgs e)
+        {
+            SceneManager.GoBack();
+        }
     }
 }

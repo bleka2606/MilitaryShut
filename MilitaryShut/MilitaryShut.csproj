@@ -71,6 +71,7 @@
     <Compile Include="Stucture\Entities\Log.cs" />
     <Compile Include="Stucture\Entities\Player.cs" />
     <Compile Include="Stucture\GameEngine.cs" />
+    <Compile Include="Stucture\Services\SceneManager.cs" />
     <Compile Include="Stucture\Services\ShopService.cs" />
     <Compile Include="UI\Forms\Form1.cs">
       <SubType>Form</SubType>
@@ -138,6 +139,12 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
+    <EmbeddedResource Include="UI\Forms\Shop.resx">
+      <DependentUpon>Shop.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\Upgrade.resx">
+      <DependentUpon>Upgrade.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UI\Forms\War.resx">
       <DependentUpon>War.cs</DependentUpon>
     </EmbeddedResource>
@@ -157,10 +164,15 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\Xp.png" />
+    <Content Include="Resources\BackGround.png" />
+    <None Include="Resources\BackGround1.png" />
+    <Content Include="Resources\MillitaryShutLogo.png" />
+    <None Include="Resources\MillitaryShutLogo1.png" />
+    <Content Include="Resources\OLDMovementIcon.png" />
+    <Content Include="Resources\PointIcon.png" />
+    <Content Include="Resources\StenghtIcon.png" />
+    <Content Include="Resources\XP_Placeholder.png" />
     <Content Include="UI\Picture\1gvardiuckabrugada.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="UI\Picture\Xp.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <None Include="Resources\HP.png" />
@@ -174,9 +186,6 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="UI\Picture\HealthIcon.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="UI\Picture\HP.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="UI\Picture\images %281%29.png">
