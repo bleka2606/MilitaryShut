@@ -39,20 +39,12 @@
             this.pictureBox5 = new System.Windows.Forms.PictureBox();
             this.panel1 = new System.Windows.Forms.Panel();
             this.label2 = new System.Windows.Forms.Label();
-            this.panel5 = new System.Windows.Forms.Panel();
             this.RtbLog = new System.Windows.Forms.RichTextBox();
-            this.panel6 = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
-            this.panel7 = new System.Windows.Forms.Panel();
             this.BtnEnd = new System.Windows.Forms.Button();
-            this.panel8 = new System.Windows.Forms.Panel();
-            this.panel9 = new System.Windows.Forms.Panel();
+            this.pnlPlayerHpBg = new System.Windows.Forms.Panel();
+            this.pnlPlayerHpBar = new System.Windows.Forms.Panel();
             this.pnlHealthText = new System.Windows.Forms.Label();
-            this.panel4 = new System.Windows.Forms.Panel();
-            this.panel3 = new System.Windows.Forms.Panel();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.pnlHealthBg = new System.Windows.Forms.Panel();
-            this.pnlHealthBar = new System.Windows.Forms.Panel();
             this.BtnAttack = new System.Windows.Forms.Button();
             this.pictureBox10 = new System.Windows.Forms.PictureBox();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
@@ -61,19 +53,43 @@
             this.pictureBox7 = new System.Windows.Forms.PictureBox();
             this.pictureBox6 = new System.Windows.Forms.PictureBox();
             this.roundTimer = new System.Windows.Forms.Timer(this.components);
+            this.pictureBox11 = new System.Windows.Forms.PictureBox();
+            this.lblBattleInfo = new System.Windows.Forms.Label();
+            this.lblPoints = new System.Windows.Forms.Label();
+            this.panel7 = new System.Windows.Forms.Panel();
+            this.panel8 = new System.Windows.Forms.Panel();
+            this.panel6 = new System.Windows.Forms.Panel();
+            this.panel9 = new System.Windows.Forms.Panel();
+            this.panel5 = new System.Windows.Forms.Panel();
+            this.panel10 = new System.Windows.Forms.Panel();
+            this.panel11 = new System.Windows.Forms.Panel();
+            this.panel12 = new System.Windows.Forms.Panel();
+            this.panel2 = new System.Windows.Forms.Panel();
+            this.panel13 = new System.Windows.Forms.Panel();
+            this.panel3 = new System.Windows.Forms.Panel();
+            this.panel14 = new System.Windows.Forms.Panel();
+            this.panel4 = new System.Windows.Forms.Panel();
+            this.panel15 = new System.Windows.Forms.Panel();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).BeginInit();
             this.panel1.SuspendLayout();
-            this.panel8.SuspendLayout();
-            this.pnlHealthBg.SuspendLayout();
+            this.pnlPlayerHpBg.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox10)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox9)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox8)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox7)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox11)).BeginInit();
+            this.panel7.SuspendLayout();
+            this.panel6.SuspendLayout();
+            this.panel5.SuspendLayout();
+            this.panel11.SuspendLayout();
+            this.panel2.SuspendLayout();
+            this.panel3.SuspendLayout();
+            this.panel4.SuspendLayout();
             this.SuspendLayout();
             // 
             // BrigadeBtnTank
@@ -136,7 +152,7 @@
             // 
             this.pictureBox3.BackColor = System.Drawing.Color.Transparent;
             this.pictureBox3.ErrorImage = null;
-            this.pictureBox3.Image = global::MilitaryShut.Properties.Resources.XP_Placeholder;
+            this.pictureBox3.Image = global::MilitaryShut.Properties.Resources.MovementIcon;
             this.pictureBox3.InitialImage = global::MilitaryShut.Properties.Resources.XP_Placeholder;
             this.pictureBox3.Location = new System.Drawing.Point(12, 453);
             this.pictureBox3.Margin = new System.Windows.Forms.Padding(4);
@@ -150,7 +166,7 @@
             // 
             this.pictureBox2.BackColor = System.Drawing.Color.Transparent;
             this.pictureBox2.ErrorImage = null;
-            this.pictureBox2.Image = global::MilitaryShut.Properties.Resources.HealthIcon1;
+            this.pictureBox2.Image = global::MilitaryShut.Properties.Resources.StenghtIcon;
             this.pictureBox2.InitialImage = global::MilitaryShut.Properties.Resources.HealthIcon1;
             this.pictureBox2.Location = new System.Drawing.Point(12, 514);
             this.pictureBox2.Margin = new System.Windows.Forms.Padding(4);
@@ -188,19 +204,22 @@
             // 
             this.panel1.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.panel1.BackColor = System.Drawing.Color.Transparent;
-            this.panel1.Controls.Add(this.label2);
-            this.panel1.Controls.Add(this.panel5);
-            this.panel1.Controls.Add(this.RtbLog);
-            this.panel1.Controls.Add(this.panel6);
-            this.panel1.Controls.Add(this.label1);
-            this.panel1.Controls.Add(this.panel7);
-            this.panel1.Controls.Add(this.BtnEnd);
-            this.panel1.Controls.Add(this.panel8);
-            this.panel1.Controls.Add(this.pnlHealthText);
             this.panel1.Controls.Add(this.panel4);
             this.panel1.Controls.Add(this.panel3);
             this.panel1.Controls.Add(this.panel2);
-            this.panel1.Controls.Add(this.pnlHealthBg);
+            this.panel1.Controls.Add(this.panel11);
+            this.panel1.Controls.Add(this.panel5);
+            this.panel1.Controls.Add(this.panel6);
+            this.panel1.Controls.Add(this.panel7);
+            this.panel1.Controls.Add(this.lblPoints);
+            this.panel1.Controls.Add(this.lblBattleInfo);
+            this.panel1.Controls.Add(this.pictureBox11);
+            this.panel1.Controls.Add(this.label2);
+            this.panel1.Controls.Add(this.RtbLog);
+            this.panel1.Controls.Add(this.label1);
+            this.panel1.Controls.Add(this.BtnEnd);
+            this.panel1.Controls.Add(this.pnlPlayerHpBg);
+            this.panel1.Controls.Add(this.pnlHealthText);
             this.panel1.Controls.Add(this.BtnAttack);
             this.panel1.Controls.Add(this.pictureBox10);
             this.panel1.Controls.Add(this.pictureBox1);
@@ -233,15 +252,6 @@
             this.label2.TabIndex = 39;
             this.label2.Text = "100 / 100";
             // 
-            // panel5
-            // 
-            this.panel5.BackColor = System.Drawing.Color.Black;
-            this.panel5.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel5.Location = new System.Drawing.Point(72, 588);
-            this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(200, 24);
-            this.panel5.TabIndex = 36;
-            // 
             // RtbLog
             // 
             this.RtbLog.BackColor = System.Drawing.Color.DarkSeaGreen;
@@ -251,15 +261,6 @@
             this.RtbLog.Size = new System.Drawing.Size(670, 346);
             this.RtbLog.TabIndex = 38;
             this.RtbLog.Text = "";
-            // 
-            // panel6
-            // 
-            this.panel6.BackColor = System.Drawing.Color.Black;
-            this.panel6.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel6.Location = new System.Drawing.Point(72, 529);
-            this.panel6.Name = "panel6";
-            this.panel6.Size = new System.Drawing.Size(200, 24);
-            this.panel6.TabIndex = 37;
             // 
             // label1
             // 
@@ -271,15 +272,6 @@
             this.label1.Size = new System.Drawing.Size(94, 25);
             this.label1.TabIndex = 37;
             this.label1.Text = "Бригади";
-            // 
-            // panel7
-            // 
-            this.panel7.BackColor = System.Drawing.Color.Black;
-            this.panel7.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel7.Location = new System.Drawing.Point(72, 468);
-            this.panel7.Name = "panel7";
-            this.panel7.Size = new System.Drawing.Size(200, 24);
-            this.panel7.TabIndex = 38;
             // 
             // BtnEnd
             // 
@@ -294,24 +286,25 @@
             this.BtnEnd.UseVisualStyleBackColor = false;
             this.BtnEnd.Click += new System.EventHandler(this.button6_Click);
             // 
-            // panel8
+            // pnlPlayerHpBg
             // 
-            this.panel8.BackColor = System.Drawing.Color.Black;
-            this.panel8.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel8.Controls.Add(this.panel9);
-            this.panel8.Location = new System.Drawing.Point(72, 408);
-            this.panel8.Name = "panel8";
-            this.panel8.Size = new System.Drawing.Size(200, 30);
-            this.panel8.TabIndex = 35;
+            this.pnlPlayerHpBg.BackColor = System.Drawing.Color.Black;
+            this.pnlPlayerHpBg.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlPlayerHpBg.Controls.Add(this.pnlPlayerHpBar);
+            this.pnlPlayerHpBg.Location = new System.Drawing.Point(72, 408);
+            this.pnlPlayerHpBg.Name = "pnlPlayerHpBg";
+            this.pnlPlayerHpBg.Size = new System.Drawing.Size(200, 16);
+            this.pnlPlayerHpBg.TabIndex = 35;
             // 
-            // panel9
+            // pnlPlayerHpBar
             // 
-            this.panel9.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.panel9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.panel9.Location = new System.Drawing.Point(3, 9);
-            this.panel9.Name = "panel9";
-            this.panel9.Size = new System.Drawing.Size(189, 15);
-            this.panel9.TabIndex = 35;
+            this.pnlPlayerHpBar.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.pnlPlayerHpBar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.pnlPlayerHpBar.Location = new System.Drawing.Point(3, 0);
+            this.pnlPlayerHpBar.Name = "pnlPlayerHpBar";
+            this.pnlPlayerHpBar.Size = new System.Drawing.Size(192, 15);
+            this.pnlPlayerHpBar.TabIndex = 35;
+            this.pnlPlayerHpBar.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlPlayerHpBar_Paint);
             // 
             // pnlHealthText
             // 
@@ -323,53 +316,6 @@
             this.pnlHealthText.Size = new System.Drawing.Size(87, 20);
             this.pnlHealthText.TabIndex = 35;
             this.pnlHealthText.Text = "100 / 100";
-            // 
-            // panel4
-            // 
-            this.panel4.BackColor = System.Drawing.Color.Black;
-            this.panel4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel4.Location = new System.Drawing.Point(906, 593);
-            this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(200, 24);
-            this.panel4.TabIndex = 34;
-            // 
-            // panel3
-            // 
-            this.panel3.BackColor = System.Drawing.Color.Black;
-            this.panel3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel3.Location = new System.Drawing.Point(906, 534);
-            this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(200, 24);
-            this.panel3.TabIndex = 34;
-            // 
-            // panel2
-            // 
-            this.panel2.BackColor = System.Drawing.Color.Black;
-            this.panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel2.Location = new System.Drawing.Point(906, 473);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(200, 24);
-            this.panel2.TabIndex = 34;
-            // 
-            // pnlHealthBg
-            // 
-            this.pnlHealthBg.BackColor = System.Drawing.Color.Black;
-            this.pnlHealthBg.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.pnlHealthBg.Controls.Add(this.pnlHealthBar);
-            this.pnlHealthBg.Location = new System.Drawing.Point(906, 408);
-            this.pnlHealthBg.Name = "pnlHealthBg";
-            this.pnlHealthBg.Size = new System.Drawing.Size(200, 30);
-            this.pnlHealthBg.TabIndex = 33;
-            // 
-            // pnlHealthBar
-            // 
-            this.pnlHealthBar.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.pnlHealthBar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.pnlHealthBar.Location = new System.Drawing.Point(3, 9);
-            this.pnlHealthBar.Name = "pnlHealthBar";
-            this.pnlHealthBar.Size = new System.Drawing.Size(189, 15);
-            this.pnlHealthBar.TabIndex = 35;
-            this.pnlHealthBar.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlHealthBar_Paint);
             // 
             // BtnAttack
             // 
@@ -428,7 +374,7 @@
             this.pictureBox8.ErrorImage = null;
             this.pictureBox8.Image = global::MilitaryShut.Properties.Resources.XP_Placeholder;
             this.pictureBox8.InitialImage = global::MilitaryShut.Properties.Resources.XP_Placeholder;
-            this.pictureBox8.Location = new System.Drawing.Point(1115, 578);
+            this.pictureBox8.Location = new System.Drawing.Point(1115, 573);
             this.pictureBox8.Margin = new System.Windows.Forms.Padding(4);
             this.pictureBox8.Name = "pictureBox8";
             this.pictureBox8.Size = new System.Drawing.Size(53, 39);
@@ -440,9 +386,9 @@
             // 
             this.pictureBox7.BackColor = System.Drawing.Color.Transparent;
             this.pictureBox7.ErrorImage = null;
-            this.pictureBox7.Image = global::MilitaryShut.Properties.Resources.XP_Placeholder;
+            this.pictureBox7.Image = global::MilitaryShut.Properties.Resources.StenghtIcon;
             this.pictureBox7.InitialImage = global::MilitaryShut.Properties.Resources.XP_Placeholder;
-            this.pictureBox7.Location = new System.Drawing.Point(1115, 519);
+            this.pictureBox7.Location = new System.Drawing.Point(1115, 514);
             this.pictureBox7.Margin = new System.Windows.Forms.Padding(4);
             this.pictureBox7.Name = "pictureBox7";
             this.pictureBox7.Size = new System.Drawing.Size(53, 39);
@@ -455,9 +401,9 @@
             // 
             this.pictureBox6.BackColor = System.Drawing.Color.Transparent;
             this.pictureBox6.ErrorImage = null;
-            this.pictureBox6.Image = global::MilitaryShut.Properties.Resources.XP_Placeholder;
+            this.pictureBox6.Image = global::MilitaryShut.Properties.Resources.MovementIcon;
             this.pictureBox6.InitialImage = global::MilitaryShut.Properties.Resources.XP_Placeholder;
-            this.pictureBox6.Location = new System.Drawing.Point(1115, 458);
+            this.pictureBox6.Location = new System.Drawing.Point(1115, 453);
             this.pictureBox6.Margin = new System.Windows.Forms.Padding(4);
             this.pictureBox6.Name = "pictureBox6";
             this.pictureBox6.Size = new System.Drawing.Size(53, 39);
@@ -469,6 +415,170 @@
             // 
             this.roundTimer.Interval = 900;
             this.roundTimer.Tick += new System.EventHandler(this.roundTimer_Tick);
+            // 
+            // pictureBox11
+            // 
+            this.pictureBox11.Image = global::MilitaryShut.Properties.Resources.PointIcon;
+            this.pictureBox11.Location = new System.Drawing.Point(11, 640);
+            this.pictureBox11.Name = "pictureBox11";
+            this.pictureBox11.Size = new System.Drawing.Size(74, 58);
+            this.pictureBox11.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox11.TabIndex = 40;
+            this.pictureBox11.TabStop = false;
+            // 
+            // lblBattleInfo
+            // 
+            this.lblBattleInfo.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.lblBattleInfo.ForeColor = System.Drawing.Color.White;
+            this.lblBattleInfo.Location = new System.Drawing.Point(327, 408);
+            this.lblBattleInfo.Name = "lblBattleInfo";
+            this.lblBattleInfo.Size = new System.Drawing.Size(521, 204);
+            this.lblBattleInfo.TabIndex = 41;
+            this.lblBattleInfo.Click += new System.EventHandler(this.label3_Click);
+            // 
+            // lblPoints
+            // 
+            this.lblPoints.AutoSize = true;
+            this.lblPoints.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.lblPoints.ForeColor = System.Drawing.Color.White;
+            this.lblPoints.Location = new System.Drawing.Point(104, 661);
+            this.lblPoints.Name = "lblPoints";
+            this.lblPoints.Size = new System.Drawing.Size(64, 25);
+            this.lblPoints.TabIndex = 42;
+            this.lblPoints.Text = "label3";
+            // 
+            // panel7
+            // 
+            this.panel7.BackColor = System.Drawing.Color.Black;
+            this.panel7.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel7.Controls.Add(this.panel8);
+            this.panel7.Location = new System.Drawing.Point(72, 458);
+            this.panel7.Name = "panel7";
+            this.panel7.Size = new System.Drawing.Size(200, 16);
+            this.panel7.TabIndex = 43;
+            // 
+            // panel8
+            // 
+            this.panel8.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.panel8.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.panel8.Location = new System.Drawing.Point(3, 0);
+            this.panel8.Name = "panel8";
+            this.panel8.Size = new System.Drawing.Size(192, 15);
+            this.panel8.TabIndex = 35;
+            // 
+            // panel6
+            // 
+            this.panel6.BackColor = System.Drawing.Color.Black;
+            this.panel6.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel6.Controls.Add(this.panel9);
+            this.panel6.Location = new System.Drawing.Point(72, 519);
+            this.panel6.Name = "panel6";
+            this.panel6.Size = new System.Drawing.Size(200, 16);
+            this.panel6.TabIndex = 36;
+            // 
+            // panel9
+            // 
+            this.panel9.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.panel9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.panel9.Location = new System.Drawing.Point(3, 0);
+            this.panel9.Name = "panel9";
+            this.panel9.Size = new System.Drawing.Size(192, 15);
+            this.panel9.TabIndex = 35;
+            // 
+            // panel5
+            // 
+            this.panel5.BackColor = System.Drawing.Color.Black;
+            this.panel5.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel5.Controls.Add(this.panel10);
+            this.panel5.Location = new System.Drawing.Point(72, 578);
+            this.panel5.Name = "panel5";
+            this.panel5.Size = new System.Drawing.Size(200, 16);
+            this.panel5.TabIndex = 36;
+            // 
+            // panel10
+            // 
+            this.panel10.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.panel10.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.panel10.Location = new System.Drawing.Point(3, 0);
+            this.panel10.Name = "panel10";
+            this.panel10.Size = new System.Drawing.Size(192, 15);
+            this.panel10.TabIndex = 35;
+            // 
+            // panel11
+            // 
+            this.panel11.BackColor = System.Drawing.Color.Black;
+            this.panel11.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel11.Controls.Add(this.panel12);
+            this.panel11.Location = new System.Drawing.Point(910, 408);
+            this.panel11.Name = "panel11";
+            this.panel11.Size = new System.Drawing.Size(200, 16);
+            this.panel11.TabIndex = 36;
+            // 
+            // panel12
+            // 
+            this.panel12.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.panel12.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.panel12.Location = new System.Drawing.Point(3, 0);
+            this.panel12.Name = "panel12";
+            this.panel12.Size = new System.Drawing.Size(192, 15);
+            this.panel12.TabIndex = 35;
+            // 
+            // panel2
+            // 
+            this.panel2.BackColor = System.Drawing.Color.Black;
+            this.panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel2.Controls.Add(this.panel13);
+            this.panel2.Location = new System.Drawing.Point(908, 458);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(200, 16);
+            this.panel2.TabIndex = 36;
+            // 
+            // panel13
+            // 
+            this.panel13.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.panel13.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.panel13.Location = new System.Drawing.Point(3, 0);
+            this.panel13.Name = "panel13";
+            this.panel13.Size = new System.Drawing.Size(192, 15);
+            this.panel13.TabIndex = 35;
+            // 
+            // panel3
+            // 
+            this.panel3.BackColor = System.Drawing.Color.Black;
+            this.panel3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel3.Controls.Add(this.panel14);
+            this.panel3.Location = new System.Drawing.Point(908, 519);
+            this.panel3.Name = "panel3";
+            this.panel3.Size = new System.Drawing.Size(200, 16);
+            this.panel3.TabIndex = 36;
+            // 
+            // panel14
+            // 
+            this.panel14.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.panel14.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.panel14.Location = new System.Drawing.Point(3, 0);
+            this.panel14.Name = "panel14";
+            this.panel14.Size = new System.Drawing.Size(192, 15);
+            this.panel14.TabIndex = 35;
+            // 
+            // panel4
+            // 
+            this.panel4.BackColor = System.Drawing.Color.Black;
+            this.panel4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel4.Controls.Add(this.panel15);
+            this.panel4.Location = new System.Drawing.Point(906, 578);
+            this.panel4.Name = "panel4";
+            this.panel4.Size = new System.Drawing.Size(200, 16);
+            this.panel4.TabIndex = 36;
+            // 
+            // panel15
+            // 
+            this.panel15.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.panel15.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.panel15.Location = new System.Drawing.Point(3, 0);
+            this.panel15.Name = "panel15";
+            this.panel15.Size = new System.Drawing.Size(192, 15);
+            this.panel15.TabIndex = 35;
             // 
             // War
             // 
@@ -487,14 +597,21 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
-            this.panel8.ResumeLayout(false);
-            this.pnlHealthBg.ResumeLayout(false);
+            this.pnlPlayerHpBg.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox10)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox9)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox8)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox7)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox11)).EndInit();
+            this.panel7.ResumeLayout(false);
+            this.panel6.ResumeLayout(false);
+            this.panel5.ResumeLayout(false);
+            this.panel11.ResumeLayout(false);
+            this.panel2.ResumeLayout(false);
+            this.panel3.ResumeLayout(false);
+            this.panel4.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -516,22 +633,31 @@
         private System.Windows.Forms.PictureBox pictureBox7;
         private System.Windows.Forms.PictureBox pictureBox6;
         private System.Windows.Forms.PictureBox pictureBox10;
-        private System.Windows.Forms.Panel pnlHealthBg;
         private System.Windows.Forms.Button BtnAttack;
         private System.Windows.Forms.Label pnlHealthText;
-        private System.Windows.Forms.Panel panel4;
-        private System.Windows.Forms.Panel panel3;
-        private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.Panel pnlHealthBar;
         private System.Windows.Forms.Button BtnEnd;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.RichTextBox RtbLog;
         private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Panel pnlPlayerHpBg;
+        private System.Windows.Forms.Panel pnlPlayerHpBar;
+        private System.Windows.Forms.Timer roundTimer;
+        private System.Windows.Forms.Label lblBattleInfo;
+        private System.Windows.Forms.PictureBox pictureBox11;
+        private System.Windows.Forms.Label lblPoints;
+        private System.Windows.Forms.Panel panel4;
+        private System.Windows.Forms.Panel panel15;
+        private System.Windows.Forms.Panel panel3;
+        private System.Windows.Forms.Panel panel14;
+        private System.Windows.Forms.Panel panel2;
+        private System.Windows.Forms.Panel panel13;
+        private System.Windows.Forms.Panel panel11;
+        private System.Windows.Forms.Panel panel12;
         private System.Windows.Forms.Panel panel5;
+        private System.Windows.Forms.Panel panel10;
         private System.Windows.Forms.Panel panel6;
+        private System.Windows.Forms.Panel panel9;
         private System.Windows.Forms.Panel panel7;
         private System.Windows.Forms.Panel panel8;
-        private System.Windows.Forms.Panel panel9;
-        private System.Windows.Forms.Timer roundTimer;
     }
 }

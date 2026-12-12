@@ -28,13 +28,13 @@ namespace MilitaryShut.Entities
 
         public static Enemy CreateForLevel(int playerLevel)
         {
-            double variability = 0.9 + (rnd.NextDouble() * 0.2);
+            double variance = 0.95 + (rnd.NextDouble() * 0.15);
 
-            double hp = Math.Round((95 + (playerLevel - 1) * 18) * variability);
-            double move = Math.Round((55 + (playerLevel - 1) * 6) * variability);
-            double stre = Math.Round((55 + (playerLevel - 1) * 8) * variability);
-            double defe = Math.Round((60 + (playerLevel - 1) * 8) * variability);
-            double intell = 65 + (playerLevel - 1) * 5;
+            double hp = Math.Round((125 + (playerLevel - 1) * 22) * variance);
+            double move = Math.Round((65 + (playerLevel - 1) * 8) * variance);
+            double str = Math.Round((72 + (playerLevel - 1) * 10) * variance);
+            double def = Math.Round((75 + (playerLevel - 1) * 10) * variance);
+            double intel = 85 + (playerLevel - 1) * 6;
 
             string[] enemyNames =
             {
@@ -45,54 +45,54 @@ namespace MilitaryShut.Entities
             };
             string randomName = enemyNames[rnd.Next(enemyNames.Length)];
 
-            return new Enemy(randomName, playerLevel, hp, move, stre, defe, intell, startPoints: 20);
+            return new Enemy(randomName, playerLevel, hp, move, str, def, intel, startPoints: 25);
         }
 
         // іішка
         public BrigadeType ChooseBrigade()
         {
-            //Я напишу що тут робиться щоб все було понятніше ок?
-
-            //Якщо у ворога мало хп але багата очок, то він вибере танкі, шоб похілиться 
-            if (CurrentHealth < MaxHealth * 0.45 && Points >= GetBrigadeCost(BrigadeType.TankBrigade))
+            if (CurrentHealth < MaxHealth * 0.5 && Points >= 25)
             {
                 SelectedBrigade = BrigadeType.TankBrigade;
                 return SelectedBrigade;
             }
 
-            //Якщо у ворога все норм, і в нього багато очок, то він просто на рандом вибере бригаду, але не саму дешеву, він же багатий
             if (Points >= 25)
             {
                 int roll = rnd.Next(3);
                 if (roll == 0)
+                {
                     SelectedBrigade = BrigadeType.TankBrigade;
+                }
                 else if (roll == 1)
+                {
                     SelectedBrigade = BrigadeType.PlaneBrigade;
+                }
                 else
+                {
                     SelectedBrigade = BrigadeType.DroneBrigade;
+                }
                 return SelectedBrigade;
             }
 
-            // Тут він бере якщо є 20 то літаки, а якщо є хочаб 15 то дрони
-            if (Points  >= 20 && rnd.Next(2) == 0)
+            if (Points >= 20 && rnd.Next(100) < 70)
             {
                 SelectedBrigade = BrigadeType.PlaneBrigade;
                 return SelectedBrigade;
             }
-            if (Points >= 15)
+
+            if (Points >= 15 && rnd.Next(100) < 60)
             {
                 SelectedBrigade = BrigadeType.DroneBrigade;
                 return SelectedBrigade;
             }
 
-            //А якщо очок менш чим 14але більше чим 5 то іноді беремо штурмовиків
-            if (Points >= 5 && rnd.Next(2) == 0)
+            if (Points >= 5 && rnd.Next(100) < 25)
             {
                 SelectedBrigade = BrigadeType.StormTroopers;
                 return SelectedBrigade;
             }
 
-            //Ну а якщо вообще пічально то економить на всьому
             SelectedBrigade = BrigadeType.None;
             return SelectedBrigade;
         }

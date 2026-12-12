@@ -35,7 +35,7 @@ namespace MilitaryShut.Entities
         public double MaxStrength { get; protected set; }
         public double MaxDefence { get; protected set; }
 
-        public int MaxPoints { get; protected set; }
+        public int MaxPoints { get; protected set; } = 50;
         public int Points
         {
             get { return points; }
@@ -189,6 +189,50 @@ namespace MilitaryShut.Entities
             return baseDamage / 10.0;
         }
 
+        public double PreviewDamage(Entity target)
+        {
+            if (CurrentHealth <= 0 || target == null)
+                return 0;
+
+            int cost = GetBrigadeCost(SelectedBrigade);
+            BrigadeType effectiveBrigade = (Points >= cost) ? SelectedBrigade : BrigadeType.None;
+
+            double tempStrength = CurrentStrength;
+            double tempMovement = CurrentMovement;
+
+            switch (effectiveBrigade)
+            {
+                case BrigadeType.TankBrigade:
+                    tempStrength += 25;
+                    break;
+                case BrigadeType.PlaneBrigade:
+                    tempMovement += 15;
+                    tempStrength += 10;
+                    break;
+                case BrigadeType.DroneBrigade:
+                    tempMovement += 25;
+                    tempStrength += 10;
+                    break;
+                case BrigadeType.StormTroopers:
+                    tempStrength += 5;
+                    break;
+            }
+
+            double baseDamage = (tempStrength + tempMovement) * (Intellegense / 100.0);
+
+            if (CurrentHealth < 25)
+                baseDamage *= 0.5;
+            else if (CurrentHealth >= 90)
+                baseDamage *= 1.2;
+
+            double rawDamage = baseDamage / 10.0;
+
+            double reductionPercent = Math.Min(0.70, (target.CurrentDefence / 100.0) * 0.35);
+            double finalDamage = Math.Max(1.0, rawDamage * (1.0 - reductionPercent));
+
+            return Math.Round(finalDamage, 1);
+        }
+
         public double TakeDamage(double incomingDamage)
         {
             if (incomingDamage <= 0)
@@ -196,8 +240,8 @@ namespace MilitaryShut.Entities
                 return 0;
             }
 
-            double absorbed = CurrentDefence * 0.15;
-            double actualDamage = Math.Max(1.0, incomingDamage - absorbed);
+            double reductionPercent = Math.Min(0.70, (CurrentDefence / 100.0) * 0.35);
+            double actualDamage = Math.Max(1.0, incomingDamage * (1.0 - reductionPercent));
 
             CurrentHealth -= actualDamage;
             return actualDamage;

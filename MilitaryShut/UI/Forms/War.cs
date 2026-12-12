@@ -24,10 +24,7 @@ namespace MilitaryShut.UI.Forms
         {
             InitializeComponent();
             engine = new GameEngine(player);
-        }
 
-        private void War_Load(object sender, EventArgs e)
-        {
             BtnEnd.Visible = false;
             engine.StartNewBattle();
 
@@ -37,6 +34,12 @@ namespace MilitaryShut.UI.Forms
             }
 
             UpdateUI();
+            
+        }
+
+        private void War_Load(object sender, EventArgs e)
+        {
+            
         }
 
         private void pictureBox1_Click(object sender, EventArgs e)
@@ -47,6 +50,7 @@ namespace MilitaryShut.UI.Forms
         private void button1_Click(object sender, EventArgs e)
         {
             engine.CurrentPlayer.SelectedBrigade = BrigadeType.TankBrigade;
+            UpdateBrigadePreview();
         }
 
         private void pnlHealthBar_Paint(object sender, PaintEventArgs e)
@@ -74,16 +78,19 @@ namespace MilitaryShut.UI.Forms
         private void BrigadeBtnPlane_Click(object sender, EventArgs e)
         {
             engine.CurrentPlayer.SelectedBrigade = BrigadeType.PlaneBrigade;
+            UpdateBrigadePreview();
         }
 
         private void BrigadeBtnDrone_Click(object sender, EventArgs e)
         {
             engine.CurrentPlayer.SelectedBrigade = BrigadeType.DroneBrigade;
+            UpdateBrigadePreview();
         }
 
         private void BrigadeBtnStromtroopers_Click(object sender, EventArgs e)
         {
             engine.CurrentPlayer.SelectedBrigade = BrigadeType.StormTroopers;
+            UpdateBrigadePreview();
         }
 
         private void roundTimer_Tick(object sender, EventArgs e)
@@ -116,7 +123,7 @@ namespace MilitaryShut.UI.Forms
                     roundStep = 3;
                     break;
 
-                case 3: // Крок 3: Атака ворога
+                case 3:
                     entry = engine.Step3_EnemyAttack();
                     AppendLogToRichTextBox(entry);
                     UpdateUI();
@@ -152,6 +159,7 @@ namespace MilitaryShut.UI.Forms
         {
             if (entry == null) return;
 
+            RtbLog.BackColor = Color.FromArgb(25, 25, 25);
             RtbLog.SelectionStart = RtbLog.TextLength;
             RtbLog.SelectionLength = 0;
 
@@ -159,16 +167,19 @@ namespace MilitaryShut.UI.Forms
             {
                 case LogAutor.Player:
                     RtbLog.SelectionColor = Color.LimeGreen;
+                    RtbLog.SelectionBackColor = Color.FromArgb(20, 60, 20);
                     RtbLog.SelectionAlignment = HorizontalAlignment.Left;
                     break;
 
                 case LogAutor.Enemy:
                     RtbLog.SelectionColor = Color.Crimson;
+                    RtbLog.SelectionBackColor = Color.FromArgb(70, 20, 20);
                     RtbLog.SelectionAlignment = HorizontalAlignment.Right;
                     break;
 
                 case LogAutor.Event:
                     RtbLog.SelectionColor = Color.DeepSkyBlue;
+                    RtbLog.SelectionBackColor = Color.FromArgb(20, 45, 75);
                     RtbLog.SelectionAlignment = HorizontalAlignment.Center;
                     break;
             }
@@ -182,6 +193,8 @@ namespace MilitaryShut.UI.Forms
             var p = engine.CurrentPlayer;
             var en = engine.CurrentEnemy;
 
+            lblPoints.Text = p.Points.ToString();
+
             BrigadeBtnTank.Enabled = !engine.IsBattleOver && p.Points >= 25;
             BrigadeBtnPlane.Enabled = !engine.IsBattleOver && p.Points >= 20;
             BrigadeBtnDrone.Enabled = !engine.IsBattleOver && p.Points >= 15;
@@ -189,6 +202,49 @@ namespace MilitaryShut.UI.Forms
         }
 
         private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void label3_Click(object sender, EventArgs e)
+        {
+            
+        }
+
+        private void UpdateBrigadePreview()
+        {
+            var p = engine.CurrentPlayer;
+            var en = engine.CurrentEnemy;
+
+            int cost = p.GetBrigadeCost(p.SelectedBrigade);
+            double expectedDmg = p.PreviewDamage(en);
+            string brigadeName = BattleLog.GetBrigadeUANames(p.SelectedBrigade);
+
+            string buffInfo = "";
+            switch (p.SelectedBrigade)
+            {
+                case BrigadeType.TankBrigade:
+                    buffInfo = "+25 Сила, +15 HP (лікування)";
+                    break;
+                case BrigadeType.PlaneBrigade:
+                    buffInfo = "+10 Сила, +15 Швидкість, +5 HP";
+                    break;
+                case BrigadeType.DroneBrigade:
+                    buffInfo = "+10 Сила, +25 Швидкість, +5 HP";
+                    break;
+                case BrigadeType.StormTroopers:
+                    buffInfo = "+5 Сила";
+                    break;
+                default:
+                    buffInfo = "Без бафів (базова атака)";
+                    break;
+            }
+
+            lblBattleInfo.Text = $"Обрано: {brigadeName} (Ціна: {cost} очок)\n\n" +
+                                 $"Бафи: {buffInfo} \n\nПрогноз урону: ~{expectedDmg} HP";
+        }
+
+        private void pnlPlayerHpBar_Paint(object sender, PaintEventArgs e)
         {
 
         }

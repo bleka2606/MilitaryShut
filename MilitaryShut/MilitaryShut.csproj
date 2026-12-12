@@ -173,11 +173,21 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Resources\BackGround.png" />
-    <Content Include="UI\Picture\1gvardiuckabrugada.png" />
-    <Content Include="UI\Picture\1st_Azov_Corps_Insignia_-_First_Version %281%29.png" />
-    <Content Include="UI\Picture\425 %281%29.jpg" />
-    <Content Include="UI\Picture\HealthIcon.png" />
-    <Content Include="UI\Picture\images %281%29.png" />
+    <Content Include="UI\Picture\1gvardiuckabrugada.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="UI\Picture\1st_Azov_Corps_Insignia_-_First_Version %281%29.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="UI\Picture\425 %281%29.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="UI\Picture\HealthIcon.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="UI\Picture\images %281%29.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <None Include="Resources\BackGround1.png" />
     <None Include="Resources\BackGround2.png" />
     <Content Include="Resources\MillitaryShutLogo.png" />

@@ -1,4 +1,6 @@
-﻿using MilitaryShut.Stucture.Services;
+﻿using MilitaryShut.Entities;
+using MilitaryShut.Stucture.Services;
+using MilitaryShut.UI.Forms;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -21,6 +23,12 @@ namespace MilitaryShut
         private void button1_Click(object sender, EventArgs e)
         {
             SceneManager.GoBack();
+        }
+
+        private void war_Click(object sender, EventArgs e)
+        {
+            Player player = new Player(PlayerType.PershiyKorpusNGYazov);
+            SceneManager.OpenForm(new War(player));
         }
     }
 }
