@@ -21,6 +21,10 @@ namespace MilitaryShut.Entities
         public double StrengthMultiplier { get; private set; }
         public double DefenceMultiplier { get; private set; }
 
+        public double Budget { get; set; }
+        public int CurrentXP { get; private set; }
+        public int MaxXP { get; private set; } = 100;
+
         public Player(PlayerType type, int startingPoints = 25)
         {
             Type = type;
@@ -48,7 +52,7 @@ namespace MilitaryShut.Entities
                     MinStrength = 0; MaxStrength = 50; CurrentStrength = 50;
                     MinDefence = 0; MaxDefence = 70; CurrentDefence = 70;
                     Intellegense = 75;
-                    Budget = 120;
+                    Budget = 100;
 
                     HealthMultiplier = 0.9;
                     MovementMultiplier = 1.5;
@@ -62,7 +66,7 @@ namespace MilitaryShut.Entities
                     MinStrength = 0; MaxStrength = 60; CurrentStrength = 60;
                     MinDefence = 0; MaxDefence = 90; CurrentDefence = 90;
                     Intellegense = 110;
-                    Budget = 200;
+                    Budget = 100;
 
                     HealthMultiplier = 1.0;
                     MovementMultiplier = 1.1;
@@ -71,6 +75,40 @@ namespace MilitaryShut.Entities
                     break;
             }
 
+        }
+
+        public bool AddXP(int earnedXP)
+        {
+            CurrentXP += earnedXP;
+            bool leveledUp = false;
+
+            while (CurrentXP >= MaxXP)
+            {
+                CurrentXP -= MaxXP;
+                levelUp();
+                leveledUp = true;
+            }
+            return leveledUp;
+        }
+
+        public void levelUp()
+        {
+            Level++;
+            MaxXP = (int)(MaxXP * 1.25); //короч, оце інт у дужках поставив для тогощ щоб дабл в інт зробить 
+
+            MaxHealth += Math.Round(10 * HealthMultiplier);
+            CurrentHealth = MaxHealth;
+
+            MaxMovement += Math.Round(10 * MovementMultiplier);
+            CurrentMovement = MaxMovement;
+
+            MaxStrength += Math.Round(10 * StrengthMultiplier);
+            CurrentStrength = MaxStrength;
+
+            MaxDefence += Math.Round(10 * DefenceMultiplier);
+            CurrentDefence = MaxDefence;
+
+            Intellegense += 3;
         }
     }
 }

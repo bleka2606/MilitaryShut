@@ -22,5 +22,10 @@ namespace MilitaryShut.Forms
         {
             SceneManager.GoBack();
         }
+
+        private void Shop_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

@@ -1,4 +1,8 @@
-﻿using System;
+﻿using MilitaryShut.Entities;
+using MilitaryShut.Stucture;
+using MilitaryShut.Stucture.Entities;
+using MilitaryShut.Stucture.Services;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -13,19 +17,26 @@ namespace MilitaryShut.UI.Forms
 {
     public partial class War : Form
     {
-        public War()
+        private GameEngine engine;
+        private int roundStep = 0;
+
+        public War(Player player)
         {
             InitializeComponent();
-            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            engine = new GameEngine(player);
         }
-
-        
-       
-
 
         private void War_Load(object sender, EventArgs e)
         {
+            BtnEnd.Visible = false;
+            engine.StartNewBattle();
 
+            if (engine.Log.Entries.Count > 0)
+            {
+                AppendLogToRichTextBox(engine.Log.Entries[0]);
+            }
+
+            UpdateUI();
         }
 
         private void pictureBox1_Click(object sender, EventArgs e)
@@ -35,10 +46,149 @@ namespace MilitaryShut.UI.Forms
 
         private void button1_Click(object sender, EventArgs e)
         {
-
+            engine.CurrentPlayer.SelectedBrigade = BrigadeType.TankBrigade;
         }
 
         private void pnlHealthBar_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void button6_Click(object sender, EventArgs e)
+        {
+            SceneManager.OpenForm(new Results());
+        }
+
+        private void pictureBox7_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void BtnAttack_Click(object sender, EventArgs e)
+        {
+            SetBattleControlsEnabled(false);
+            roundStep = 1;
+            roundTimer.Start();
+        }
+
+        private void BrigadeBtnPlane_Click(object sender, EventArgs e)
+        {
+            engine.CurrentPlayer.SelectedBrigade = BrigadeType.PlaneBrigade;
+        }
+
+        private void BrigadeBtnDrone_Click(object sender, EventArgs e)
+        {
+            engine.CurrentPlayer.SelectedBrigade = BrigadeType.DroneBrigade;
+        }
+
+        private void BrigadeBtnStromtroopers_Click(object sender, EventArgs e)
+        {
+            engine.CurrentPlayer.SelectedBrigade = BrigadeType.StormTroopers;
+        }
+
+        private void roundTimer_Tick(object sender, EventArgs e)
+        {
+            LogEntry entry = null;
+
+            switch (roundStep)
+            {
+                case 1:
+                    entry = engine.Step1_TryEvent();
+                    if (entry != null)
+                    {
+                        AppendLogToRichTextBox(entry);
+                        UpdateUI();
+                        roundStep = 2;
+                    }
+                    else
+                    {
+                        entry = engine.Step2_PlayerAttack();
+                        AppendLogToRichTextBox(entry);
+                        UpdateUI();
+                        roundStep = 3;
+                    }
+                    break;
+
+                case 2:
+                    entry = engine.Step2_PlayerAttack();
+                    AppendLogToRichTextBox(entry);
+                    UpdateUI();
+                    roundStep = 3;
+                    break;
+
+                case 3: // Крок 3: Атака ворога
+                    entry = engine.Step3_EnemyAttack();
+                    AppendLogToRichTextBox(entry);
+                    UpdateUI();
+
+                    roundTimer.Stop();
+                    roundStep = 0;
+                    SetBattleControlsEnabled(true);
+                    UpdateUI();
+                    break;
+            }
+
+            LogEntry endEntry = engine.CheckBattleEnd();
+            if (endEntry != null)
+            {
+                roundTimer.Stop();
+                roundStep = 0;
+                AppendLogToRichTextBox(endEntry);
+                UpdateUI();
+                BtnEnd.Visible = true;
+            }
+        }
+
+        private void SetBattleControlsEnabled(bool enabled)
+        {
+            BtnAttack.Enabled = enabled;
+            BrigadeBtnTank.Enabled = enabled && engine.CurrentPlayer.Points >= 25;
+            BrigadeBtnPlane.Enabled = enabled && engine.CurrentPlayer.Points >= 20;
+            BrigadeBtnDrone.Enabled = enabled && engine.CurrentPlayer.Points >= 15;
+            BrigadeBtnStromtroopers.Enabled = enabled && engine.CurrentPlayer.Points >= 5;
+        }
+
+        private void AppendLogToRichTextBox(LogEntry entry)
+        {
+            if (entry == null) return;
+
+            RtbLog.SelectionStart = RtbLog.TextLength;
+            RtbLog.SelectionLength = 0;
+
+            switch (entry.Autor)
+            {
+                case LogAutor.Player:
+                    RtbLog.SelectionColor = Color.LimeGreen;
+                    RtbLog.SelectionAlignment = HorizontalAlignment.Left;
+                    break;
+
+                case LogAutor.Enemy:
+                    RtbLog.SelectionColor = Color.Crimson;
+                    RtbLog.SelectionAlignment = HorizontalAlignment.Right;
+                    break;
+
+                case LogAutor.Event:
+                    RtbLog.SelectionColor = Color.DeepSkyBlue;
+                    RtbLog.SelectionAlignment = HorizontalAlignment.Center;
+                    break;
+            }
+
+            RtbLog.AppendText(entry.Text + Environment.NewLine + Environment.NewLine);
+            RtbLog.ScrollToCaret();
+        }
+
+        private void UpdateUI()
+        {
+            var p = engine.CurrentPlayer;
+            var en = engine.CurrentEnemy;
+
+            BrigadeBtnTank.Enabled = !engine.IsBattleOver && p.Points >= 25;
+            BrigadeBtnPlane.Enabled = !engine.IsBattleOver && p.Points >= 20;
+            BrigadeBtnDrone.Enabled = !engine.IsBattleOver && p.Points >= 15;
+            BrigadeBtnStromtroopers.Enabled = !engine.IsBattleOver && p.Points >= 5;
+        }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
         {
 
         }

@@ -21,46 +21,63 @@ namespace MilitaryShut.Entities
         protected double currentMovement;
         protected double currentStrength;
         protected double currentDefence;
+        protected int points { get; set; }
 
         public BrigadeType SelectedBrigade { get; set; } = BrigadeType.None;
 
-        protected double MinHealth { get; set; }
-        protected double MinMovement { get; set; }
-        protected double MinStrength  { get; set; }
-        protected double MinDefence { get; set; }
+        public double MinHealth { get; protected set; }
+        public double MinMovement { get; protected set; }
+        public double MinStrength  { get; protected set; }
+        public double MinDefence { get; protected set; }
 
-        protected double MaxHealth { get; set; }
-        protected double MaxMovement { get; set; }
-        protected double MaxStrength { get; set; }
-        protected double MaxDefence { get; set; }
-        protected int Points { get; set; } = 10; 
+        public double MaxHealth { get; protected set; }
+        public double MaxMovement { get; protected set; }
+        public double MaxStrength { get; protected set; }
+        public double MaxDefence { get; protected set; }
 
+        public int MaxPoints { get; protected set; }
+        public int Points
+        {
+            get { return points; }
+            set
+            {
+                if (value < 0)
+                {
+                    points = 0;
+                }
+                else if (value > MaxPoints)
+                {
+                    points = MaxPoints;
+                }
+                else
+                    points = value;
+            }
+        }
+        
         public double CurrentHealth
         {
             get { return currentHealth; }
-            set { currentHealth = Clamp(value, MinHealth, MaxHealth); }
+            set { currentHealth = SetMaxAndMin(value, MinHealth, MaxHealth); }
         }
         public double CurrentMovement
         {
             get { return currentMovement; }
-            set { currentMovement = Clamp(value, MinMovement, MaxMovement); }
+            set { currentMovement = SetMaxAndMin(value, MinMovement, MaxMovement); }
         }
         public double CurrentStrength
         {
             get { return currentStrength; }
-            set { currentStrength = Clamp(value, MinStrength, MaxStrength); }
+            set { currentStrength = SetMaxAndMin(value, MinStrength, MaxStrength); }
         }
 
         public double CurrentDefence
         {
             get { return currentDefence; }
-            set { currentDefence = Clamp(value, MinDefence, MaxDefence); }
+            set { currentDefence = SetMaxAndMin(value, MinDefence, MaxDefence); }
         }
 
-        protected double Intellegense;
-        protected double Budget;
-        //protected Brigade ActiveBrigade = Brigade.None;
-        protected int level = 1;
+        public double Intellegense { get; protected set; }
+        public int Level { get; protected set; } = 1;
 
         protected Entity()
         {
@@ -70,7 +87,7 @@ namespace MilitaryShut.Entities
               double currentMovement, double minMovement, double maxMovement,
               double currentStrength, double minStrength, double maxStrength,
               double currentDefence, double minDefence, double maxDefence,
-              double intellegense, int points, BrigadeType type = BrigadeType.None)
+              double intellegense, int startPoints)
         {
             MinHealth = minHealth;
             MaxHealth = maxHealth;
@@ -89,7 +106,7 @@ namespace MilitaryShut.Entities
             CurrentDefence = currentDefence;
 
             Intellegense = intellegense;
-            Points = points;
+            Points = startPoints;
 
         }
         public int GetBrigadeCost(BrigadeType type)
@@ -103,7 +120,7 @@ namespace MilitaryShut.Entities
                 default: return 0;
             }
         }
-        private double Clamp(double value, double min, double max)
+        private double SetMaxAndMin(double value, double min, double max)
         {
             if (value < min)
             {
@@ -157,60 +174,40 @@ namespace MilitaryShut.Entities
             }
             double baseDamage = (tempStrength + tempMovement) * (Intellegense / 100.0);
 
-            switch (CurrentHealth)
+            if (CurrentHealth < 25)
             {
-                case double hp when (hp <= 0):
-                    return 0;
-
-                case double hp when (hp < 25):
-                    baseDamage *= 0.5;
-                    break;
-
-                case double hp when (hp >= 90):
-                    baseDamage *= 1.2;
-                    break;
+                baseDamage *= 0.5;
             }
+            else if (CurrentHealth >= 90)
+            {
+                baseDamage *= 1.2;
+            }
+
+            Points += 5;
             SelectedBrigade = BrigadeType.None;
+
             return baseDamage / 10.0;
         }
 
-        /* protected bool SetBrigade(BrigadeType type)   Навсяк цей кусок тут побуде, вдруг знадобиться
- {
-     switch (type)
-     {
-         case BrigadeType.TankBrigade when Points >= 25:
-             Points -= 25;
-             SelectedBrigade = type;
-             MaxHealth += 20; CurrentHealth += 15;
-             MaxStrength += 20; CurrentStrength += 15;
-             MaxDefence += 20; CurrentDefence += 15;
-             return true;
+        public double TakeDamage(double incomingDamage)
+        {
+            if (incomingDamage <= 0)
+            {
+                return 0;
+            }
 
-         case BrigadeType.PlaneBrigade when Points >= 20:
-             Points -= 20;
-             SelectedBrigade = type;
-             MaxHealth += 10; CurrentHealth += 5;
-             MaxMovement += 20; CurrentMovement += 15;
-             MaxStrength += 15; CurrentStrength += 10;
-             return true;
+            double absorbed = CurrentDefence * 0.15;
+            double actualDamage = Math.Max(1.0, incomingDamage - absorbed);
 
-         case BrigadeType.DroneBrigade when Points >= 15:
-             Points -= 15;
-             SelectedBrigade = type;
-             MaxHealth += 10; CurrentHealth += 5;
-             MaxMovement += 20; CurrentMovement += 15;
-             MaxStrength += 15; CurrentStrength += 10;
-             return true;
+            CurrentHealth -= actualDamage;
+            return actualDamage;
+        }
 
-
-         case BrigadeType.StormTroopers when Points >= 5:
-             Points -= 5;
-             SelectedBrigade = type;
-             return true;
-
-         default:
-             return false;
-     }
- }*/
+        public void PrepareForBattle(int startPoints = 25)
+        {
+            CurrentHealth = MaxHealth;
+            Points = startPoints;
+            SelectedBrigade = BrigadeType.None;
+        }
     }
 }

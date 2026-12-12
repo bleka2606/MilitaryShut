@@ -1,4 +1,5 @@
-﻿using MilitaryShut.Forms;
+﻿using MilitaryShut.Entities;
+using MilitaryShut.Forms;
 using MilitaryShut.Stucture.Services;
 using MilitaryShut.UI.Forms;
 using System;
@@ -37,7 +38,8 @@ namespace MilitaryShut
 
         private void war_Click(object sender, EventArgs e)
         {
-            SceneManager.OpenForm(new War());
+            Player player = new Player(PlayerType.TretiyArmKorpus);
+            SceneManager.OpenForm(new War(player));
         }
             
 

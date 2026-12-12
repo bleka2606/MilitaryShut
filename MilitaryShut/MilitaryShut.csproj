@@ -66,6 +66,11 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
     <Compile Include="Stucture\Entities\Enemy.cs" />
     <Compile Include="Stucture\Entities\Entity.cs" />
     <Compile Include="Stucture\Entities\Log.cs" />
@@ -96,6 +101,12 @@
     </Compile>
     <Compile Include="UI\Forms\Form4.Designer.cs">
       <DependentUpon>Form4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Forms\Results.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Forms\Results.Designer.cs">
+      <DependentUpon>Results.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\Forms\Shop.cs">
       <SubType>Form</SubType>
@@ -131,14 +142,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <Compile Include="Properties\Resources.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Resources.resx</DependentUpon>
-      <DesignTime>True</DesignTime>
-    </Compile>
+    <EmbeddedResource Include="UI\Forms\Results.resx">
+      <DependentUpon>Results.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UI\Forms\Shop.resx">
       <DependentUpon>Shop.cs</DependentUpon>
     </EmbeddedResource>
@@ -163,34 +172,22 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\Xp.png" />
     <Content Include="Resources\BackGround.png" />
+    <Content Include="UI\Picture\1gvardiuckabrugada.png" />
+    <Content Include="UI\Picture\1st_Azov_Corps_Insignia_-_First_Version %281%29.png" />
+    <Content Include="UI\Picture\425 %281%29.jpg" />
+    <Content Include="UI\Picture\HealthIcon.png" />
+    <Content Include="UI\Picture\images %281%29.png" />
     <None Include="Resources\BackGround1.png" />
+    <None Include="Resources\BackGround2.png" />
     <Content Include="Resources\MillitaryShutLogo.png" />
     <None Include="Resources\MillitaryShutLogo1.png" />
     <Content Include="Resources\OLDMovementIcon.png" />
     <Content Include="Resources\PointIcon.png" />
     <Content Include="Resources\StenghtIcon.png" />
     <Content Include="Resources\XP_Placeholder.png" />
-    <Content Include="UI\Picture\1gvardiuckabrugada.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <None Include="Resources\HP.png" />
-    <None Include="Resources\HP1.png" />
     <None Include="Resources\HealthIcon.jpg" />
     <None Include="Resources\HealthIcon.png" />
-    <Content Include="UI\Picture\1st_Azov_Corps_Insignia_-_First_Version %281%29.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="UI\Picture\425 %281%29.jpg">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="UI\Picture\HealthIcon.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="UI\Picture\images %281%29.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.7.2">
