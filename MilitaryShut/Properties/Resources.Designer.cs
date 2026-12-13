@@ -111,12 +111,42 @@ namespace MilitaryShut.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap BudgetIcon {
+            get {
+                object obj = ResourceManager.GetObject("BudgetIcon", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap DefenceIcon {
+            get {
+                object obj = ResourceManager.GetObject("DefenceIcon", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized resource of type System.Byte[].
         /// </summary>
         internal static byte[] DiaryOfAn8BitMage_lYDD {
             get {
                 object obj = ResourceManager.GetObject("DiaryOfAn8BitMage-lYDD", resourceCulture);
                 return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap EnemyLogo {
+            get {
+                object obj = ResourceManager.GetObject("EnemyLogo", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
             }
         }
         

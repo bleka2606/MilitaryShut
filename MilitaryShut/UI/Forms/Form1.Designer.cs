@@ -39,6 +39,7 @@
             this.label2 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
             this.MilitaryShutLogo = new System.Windows.Forms.PictureBox();
+            this.btnLoadSave = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
@@ -48,35 +49,44 @@
             // 
             // button1
             // 
+            this.button1.BackColor = System.Drawing.Color.ForestGreen;
+            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.button1.Location = new System.Drawing.Point(50, 621);
             this.button1.Margin = new System.Windows.Forms.Padding(4);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(205, 129);
             this.button1.TabIndex = 0;
             this.button1.Text = "3 Армійський Корпус ";
-            this.button1.UseVisualStyleBackColor = true;
+            this.button1.UseVisualStyleBackColor = false;
             this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
             // button2
             // 
+            this.button2.BackColor = System.Drawing.Color.ForestGreen;
+            this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.button2.Location = new System.Drawing.Point(480, 621);
             this.button2.Margin = new System.Windows.Forms.Padding(4);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(205, 129);
             this.button2.TabIndex = 1;
             this.button2.Text = "1 Корпус НГУ Азов";
-            this.button2.UseVisualStyleBackColor = true;
+            this.button2.UseVisualStyleBackColor = false;
             this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
             // button3
             // 
+            this.button3.BackColor = System.Drawing.Color.ForestGreen;
+            this.button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.button3.Location = new System.Drawing.Point(881, 621);
             this.button3.Margin = new System.Windows.Forms.Padding(4);
             this.button3.Name = "button3";
             this.button3.Size = new System.Drawing.Size(205, 129);
             this.button3.TabIndex = 2;
             this.button3.Text = "425-й окремий штурмовий полк Скеля";
-            this.button3.UseVisualStyleBackColor = true;
+            this.button3.UseVisualStyleBackColor = false;
             this.button3.Click += new System.EventHandler(this.button3_Click);
             // 
             // pictureBox1
@@ -145,6 +155,7 @@
             // 
             this.panel1.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.panel1.BackColor = System.Drawing.Color.Transparent;
+            this.panel1.Controls.Add(this.btnLoadSave);
             this.panel1.Controls.Add(this.MilitaryShutLogo);
             this.panel1.Controls.Add(this.pictureBox1);
             this.panel1.Controls.Add(this.label1);
@@ -168,6 +179,20 @@
             this.MilitaryShutLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.MilitaryShutLogo.TabIndex = 12;
             this.MilitaryShutLogo.TabStop = false;
+            // 
+            // btnLoadSave
+            // 
+            this.btnLoadSave.BackColor = System.Drawing.Color.ForestGreen;
+            this.btnLoadSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLoadSave.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.btnLoadSave.Location = new System.Drawing.Point(911, 58);
+            this.btnLoadSave.Margin = new System.Windows.Forms.Padding(4);
+            this.btnLoadSave.Name = "btnLoadSave";
+            this.btnLoadSave.Size = new System.Drawing.Size(214, 73);
+            this.btnLoadSave.TabIndex = 13;
+            this.btnLoadSave.Text = "Завантажити гру";
+            this.btnLoadSave.UseVisualStyleBackColor = false;
+            this.btnLoadSave.Click += new System.EventHandler(this.btnLoadSave_Click);
             // 
             // Form1
             // 
@@ -204,6 +229,7 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.PictureBox MilitaryShutLogo;
+        private System.Windows.Forms.Button btnLoadSave;
     }
 }
 

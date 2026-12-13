@@ -39,15 +39,9 @@ namespace MilitaryShut.Stucture.Services
             currentForm.Show();
         }
 
-        public static void GoToMainMenu(Form mainMenu)
+        public static void GoToMainMenu()
         {
-            while (history.Count > 0)
-            {
-                Form old = history.Pop();
-                old.FormClosed -= OnFormClosed;
-                old.Close();
-                old.Dispose();
-            }
+            if (history.Count == 0) return;
 
             if (currentForm != null)
             {
@@ -56,7 +50,15 @@ namespace MilitaryShut.Stucture.Services
                 currentForm.Dispose();
             }
 
-            currentForm = mainMenu;
+            while (history.Count > 1)
+            {
+                Form old = history.Pop();
+                old.FormClosed -= OnFormClosed;
+                old.Close();
+                old.Dispose();
+            }
+
+            currentForm = history.Pop();
             currentForm.FormClosed += OnFormClosed;
             currentForm.Show();
         }

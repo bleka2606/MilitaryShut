@@ -1,4 +1,5 @@
-﻿using MilitaryShut.Stucture.Services;
+﻿using MilitaryShut.Entities;
+using MilitaryShut.Stucture.Services;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -11,6 +12,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using MilitaryShut.Stucture;
 
 namespace MilitaryShut
 {
@@ -24,17 +26,17 @@ namespace MilitaryShut
 
         private void button1_Click(object sender, EventArgs e)
         {
-            SceneManager.OpenForm(new Form2());
+            SceneManager.OpenForm(new Form2(GameState.GetOrCreatePlayer(PlayerType.TretiyArmKorpus)));
         }
         
         private void button2_Click(object sender, EventArgs e)
         {
-            SceneManager.OpenForm(new Form3());
+            SceneManager.OpenForm(new Form2(GameState.GetOrCreatePlayer(PlayerType.PershiyKorpusNGYazov)));
         }
 
         private void button3_Click(object sender, EventArgs e)
         {
-            SceneManager.OpenForm(new Form4());
+            SceneManager.OpenForm(new Form2(GameState.GetOrCreatePlayer(PlayerType.Skelya)));
         }
         
         private void pictureBox2_Click(object sender, EventArgs e)
@@ -60,6 +62,27 @@ namespace MilitaryShut
         private void Form1_FormClosed_1(object sender, FormClosedEventArgs e)
         {
             Application.Exit();
+        }
+
+        private void btnLoadSave_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog dialog = new OpenFileDialog();
+            dialog.Filter = "JSON файли збережень (*.json)|*.json|Усі файли (*.*)|*.*";
+            dialog.InitialDirectory = AppDomain.CurrentDomain.BaseDirectory;
+            dialog.Title = "Оберіть файл збереження гри";
+
+            if (dialog.ShowDialog() == DialogResult.OK)
+            {
+                bool loaded = SaveService.LoadGame(dialog.FileName);
+                if (loaded)
+                {
+                    MessageBox.Show("Збереження успішно завантажено. Оберіть корпус для продовження гри.", "Йес!!!", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                else
+                {
+                    MessageBox.Show("Не вдалося прочитати файл збереження.", "О ні :(", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
         }
     }
 }

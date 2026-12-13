@@ -27,6 +27,7 @@ namespace MilitaryShut.UI.Forms
 
             BtnEnd.Visible = false;
             engine.StartNewBattle();
+            LoadBattleIcons();
 
             if (engine.Log.Entries.Count > 0)
             {
@@ -35,6 +36,25 @@ namespace MilitaryShut.UI.Forms
 
             UpdateUI();
             
+        }
+        private void LoadBattleIcons()
+        {
+            switch (engine.CurrentPlayer.Type)
+            {
+                case PlayerType.Skelya:
+                    pbPlayerLogo.Image = Properties.Resources._425__1_;
+                    break;
+
+                case PlayerType.PershiyKorpusNGYazov:
+                    pbPlayerLogo.Image = Properties.Resources._1st_Azov_Corps_Insignia___First_Version__1_;
+                    break;
+
+                case PlayerType.TretiyArmKorpus:
+                    pbPlayerLogo.Image = Properties.Resources.images__1_;
+                    break;
+            }
+
+            pbEnemyLogo.Image = Properties.Resources.EnemyLogo;
         }
 
         private void War_Load(object sender, EventArgs e)
@@ -61,7 +81,7 @@ namespace MilitaryShut.UI.Forms
 
         private void button6_Click(object sender, EventArgs e)
         {
-            SceneManager.OpenForm(new Results());
+            SceneManager.OpenForm(new Results(engine.LastBattleResult));
         }
 
         private void pictureBox7_Click(object sender, EventArgs e)
@@ -197,7 +217,6 @@ namespace MilitaryShut.UI.Forms
             var p = engine.CurrentPlayer;
             var en = engine.CurrentEnemy;
 
-            // 1. Визначаємо бонуси від обраної бригади для попереднього перегляду
             double bonusHp = 0;
             double bonusMove = 0;
             double bonusStr = 0;
@@ -223,22 +242,22 @@ namespace MilitaryShut.UI.Forms
                     break;
             }
 
-            // 2. Оновлюємо шкали ГРАВЦЯ (з урахуванням бонусів обраної бригади)
+            bonusHp += p.GetBrigadeHealthBonus(p.SelectedBrigade);
+            bonusMove += p.GetBrigadeMovementBonus(p.SelectedBrigade);
+            bonusStr += p.GetBrigadeStrengthBonus(p.SelectedBrigade);
+
             UpdateStatBar(p.CurrentHealth, p.MaxHealth, pnlPlayerHpBg, pnlPlayerHpBar, PlayerHpBarLbl, bonusHp);
             UpdateStatBar(p.CurrentMovement, p.MaxMovement, pnlPlayerMovementBg, pnlPlayerMovementBar, PlayerMovementBarLbl, bonusMove);
             UpdateStatBar(p.CurrentStrength, p.MaxStrength, pnlPlayerStrengthBg, pnlPlayerStrengthBar, PlayerStrengthBarLbl, bonusStr);
             UpdateStatBar(p.CurrentDefence, p.MaxDefence, pnlPlayerDefenceBg, pnlPlayerDefenceBar, PlayerDefenceBarLbl);
 
-            // 3. Оновлюємо шкали ВОРОГА
-            UpdateStatBar(en.CurrentHealth, en.MaxHealth, pnlEnemyHpBg, pnlEnemyHpBar, EnemyHpBarLbl);
-            UpdateStatBar(en.CurrentMovement, en.MaxMovement, pnlEnemyMovementBg, pnlEnemyMovementBar, EnemyMovementBarLbl);
-            UpdateStatBar(en.CurrentStrength, en.MaxStrength, pnlEnemyStrengthBg, pnlEnemyStrengthBar, EnemyStrengthBarLbl);
-            UpdateStatBar(en.CurrentDefence, en.MaxDefence, pnlEnemyDefenceBg, pnlEnemyDefenceBar, EnemyDefenceBarLbl);
+            UpdateStatBar(en.CurrentHealth, en.MaxHealth, pnlEnemyHpBg, pnlEnemyHpBar, EnemyHpBarLbl, alignRight: true);
+            UpdateStatBar(en.CurrentMovement, en.MaxMovement, pnlEnemyMovementBg, pnlEnemyMovementBar, EnemyMovementBarLbl, alignRight: true);
+            UpdateStatBar(en.CurrentStrength, en.MaxStrength, pnlEnemyStrengthBg, pnlEnemyStrengthBar, EnemyStrengthBarLbl, alignRight: true);
+            UpdateStatBar(en.CurrentDefence, en.MaxDefence, pnlEnemyDefenceBg, pnlEnemyDefenceBar, EnemyDefenceBarLbl, alignRight: true);
 
-            // 4. Очки бригад біля зірочки
             lblPoints.Text = $"{p.Points} / {p.MaxPoints}";
 
-            // 5. Доступність кнопок бригад
             BrigadeBtnTank.Enabled = !engine.IsBattleOver && p.Points >= 25;
             BrigadeBtnPlane.Enabled = !engine.IsBattleOver && p.Points >= 20;
             BrigadeBtnDrone.Enabled = !engine.IsBattleOver && p.Points >= 15;
@@ -264,28 +283,32 @@ namespace MilitaryShut.UI.Forms
             double expectedDmg = p.PreviewDamage(en);
             string brigadeName = BattleLog.GetBrigadeUANames(p.SelectedBrigade);
 
+            double upgStr = p.GetBrigadeStrengthBonus(p.SelectedBrigade);
+            double upgMove = p.GetBrigadeMovementBonus(p.SelectedBrigade);
+            double upgHp = p.GetBrigadeHealthBonus(p.SelectedBrigade);
+
             string buffInfo = "";
             switch (p.SelectedBrigade)
             {
                 case BrigadeType.TankBrigade:
-                    buffInfo = "+25 Сила, +15 HP (лікування)";
+                    buffInfo = $"+{25 + upgStr} Сила, +{15 + upgHp} HP";
                     break;
                 case BrigadeType.PlaneBrigade:
-                    buffInfo = "+10 Сила, +15 Швидкість, +5 HP";
+                    buffInfo = $"+{10 + upgStr} Сила, +{15 + upgMove} Швидкість, +{5 + upgHp} HP";
                     break;
                 case BrigadeType.DroneBrigade:
-                    buffInfo = "+10 Сила, +25 Швидкість, +5 HP";
+                    buffInfo = $"+{10 + upgStr} Сила, +{25 + upgMove} Швидкість, +{5 + upgHp} HP";
                     break;
                 case BrigadeType.StormTroopers:
-                    buffInfo = "+5 Сила";
+                    buffInfo = $"+{5 + upgStr} Сила, +{upgHp} HP";
                     break;
                 default:
-                    buffInfo = "Без бафів (базова атака)";
+                    buffInfo = "Без бафів";
                     break;
             }
 
-            lblBattleInfo.Text = $"Обрано: {brigadeName} (Ціна: {cost} очок)\n\n" +
-                                 $"Бафи: {buffInfo} \n\nПрогноз урону: ~{expectedDmg} HP";
+            lblBattleInfo.Text = $"Обрано: {brigadeName} (Ціна: {cost} очок)\n" +
+                                 $"Бафи: {buffInfo}\nПрогноз урону: ~{expectedDmg} HP";
         }
 
         private void pnlPlayerHpBar_Paint(object sender, PaintEventArgs e)
@@ -293,7 +316,7 @@ namespace MilitaryShut.UI.Forms
 
         }
 
-        private void UpdateStatBar(double current, double max, Panel bgPanel, Panel fillPanel, Label textLabel, double bonus = 0)
+        private void UpdateStatBar(double current, double max, Panel bgPanel, Panel fillPanel, Label textLabel, double bonus = 0, bool alignRight = false)
         {
             if (max <= 0) max = 1;
 
@@ -309,10 +332,25 @@ namespace MilitaryShut.UI.Forms
             if (percent < 0) percent = 0;
             if (percent > 1) percent = 1;
 
-            fillPanel.Width = (int)(bgPanel.Width * percent);
+            int newWidth = (int)(bgPanel.Width * percent);
+            fillPanel.Width = newWidth;
+
+            if (alignRight)
+            {
+                fillPanel.Left = bgPanel.Width - newWidth;
+            }
+            else
+            {
+                fillPanel.Left = 0;
+            }
         }
 
         private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void pictureBox2_Click(object sender, EventArgs e)
         {
 
         }

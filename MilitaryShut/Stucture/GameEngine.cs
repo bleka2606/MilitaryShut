@@ -117,7 +117,7 @@ namespace MilitaryShut.Stucture
                 earnedBudget = 60 + CurrentEnemy.Level * 20;
             }
 
-            CurrentPlayer.Budget += earnedBudget;
+            GameState.SharedBudget += earnedBudget;
             bool leveledUp = CurrentPlayer.AddXP(earnedXP);
 
             LastBattleResult = new BattleResultInfo

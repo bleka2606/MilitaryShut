@@ -172,6 +172,9 @@ namespace MilitaryShut.Entities
                     tempStrength += 5;
                     break;
             }
+            CurrentHealth += GetUpgradeHealthBonus(SelectedBrigade);
+            tempStrength += GetUpgradeStrengthBonus(SelectedBrigade);
+            tempMovement += GetUpgradeMovementBonus(SelectedBrigade);
             double baseDamage = (tempStrength + tempMovement) * (Intellegense / 100.0);
 
             if (CurrentHealth < 25)
@@ -217,7 +220,8 @@ namespace MilitaryShut.Entities
                     tempStrength += 5;
                     break;
             }
-
+            tempStrength += GetUpgradeStrengthBonus(effectiveBrigade);
+            tempMovement += GetUpgradeMovementBonus(effectiveBrigade);
             double baseDamage = (tempStrength + tempMovement) * (Intellegense / 100.0);
 
             if (CurrentHealth < 25)
@@ -252,6 +256,26 @@ namespace MilitaryShut.Entities
             CurrentHealth = MaxHealth;
             Points = startPoints;
             SelectedBrigade = BrigadeType.None;
+        }
+
+        protected virtual double GetUpgradeBonus(BrigadeType type)
+        {
+            return 0;
+        }
+
+        protected virtual double GetUpgradeStrengthBonus(BrigadeType type)
+        {
+            return 0;
+        }
+
+        protected virtual double GetUpgradeMovementBonus(BrigadeType type)
+        {
+            return 0;
+        }
+
+        protected virtual double GetUpgradeHealthBonus(BrigadeType type)
+        {
+            return 0;
         }
     }
 }
