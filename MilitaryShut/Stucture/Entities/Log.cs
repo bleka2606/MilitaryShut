@@ -95,7 +95,7 @@ namespace MilitaryShut.Stucture.Entities
                 if(pick == 0)
                 {
                     player.Points += 5;
-                    var entry = new LogEntry("[Звичайний івент] Підвіз боєприпасів +5 очок бригад.", LogAutor.Event);
+                    var entry = new LogEntry("[Звичайний івент] \nПідвіз боєприпасів +5 очок бригад.", LogAutor.Event);
                     Entries.Add(entry);
                     return entry;
                 }
@@ -103,7 +103,7 @@ namespace MilitaryShut.Stucture.Entities
                 {
                     double heal = 10;
                     player.CurrentHealth += heal;
-                    var entry = new LogEntry($"[Звичайний івент] Польовий медпункт відновив +{heal} HP.", LogAutor.Event);
+                    var entry = new LogEntry($"[Звичайний івент] \nПольовий медпункт відновив +{heal} HP.", LogAutor.Event);
                     Entries.Add(entry);
                     return entry;
                 }
@@ -111,7 +111,7 @@ namespace MilitaryShut.Stucture.Entities
                 {
                     double dmg = enemy.TakeDamage(10);
                     TotalDamageDealt += dmg;
-                    var entry = new LogEntry($"[Звичайний івент] Мінометний обстріл ворога: -{Math.Round(dmg, 1)} HP", LogAutor.Event);
+                    var entry = new LogEntry($"[Звичайний івент] \nМінометний обстріл ворога: -{Math.Round(dmg, 1)} HP", LogAutor.Event);
                     Entries.Add(entry);
                     return entry;
                 }
@@ -124,7 +124,7 @@ namespace MilitaryShut.Stucture.Entities
                 {
                     double dmg = enemy.TakeDamage(22);
                     TotalDamageDealt += dmg;
-                    var entry = new LogEntry($"[Рідкісний івент] Точний удар артилерії. Ворог втратив -{Math.Round(dmg, 1)} HP.", LogAutor.Event);
+                    var entry = new LogEntry($"[Рідкісний івент] \nТочний удар артилерії. Ворог втратив -{Math.Round(dmg, 1)} HP.", LogAutor.Event);
                     Entries.Add(entry);
                     return entry;
                 }
@@ -132,7 +132,7 @@ namespace MilitaryShut.Stucture.Entities
                 {
                     double dmg = player.TakeDamage(15);
                     TotalDamageTaken += dmg;
-                    var entry = new LogEntry($"[Рідкісний івент] Ворог влаштував засітку. Ви втратили -{Math.Round(dmg, 1)} HP.", LogAutor.Event);
+                    var entry = new LogEntry($"[Рідкісний івент] \nВорог влаштував засітку. Ви втратили -{Math.Round(dmg, 1)} HP.", LogAutor.Event);
                     Entries.Add(entry);
                     return entry;
                 }
@@ -145,7 +145,7 @@ namespace MilitaryShut.Stucture.Entities
                 player.Points += 10;
                 TotalDamageDealt += dmg;
 
-                var entry = new LogEntry($"[ЕПІЧНИЙ івент] Масовий удар HIMARS та підкріплення. Ворог втратив -{Math.Round(dmg, 1)} HP, ви отримали +15 HP та 10 очок бригади.", LogAutor.Event);
+                var entry = new LogEntry($"[ЕПІЧНИЙ івент] \nМасовий удар HIMARS та підкріплення. Ворог втратив -{Math.Round(dmg, 1)} HP, ви отримали +15 HP та 10 очок бригади.", LogAutor.Event);
                 Entries.Add(entry);
                 return entry;
             }

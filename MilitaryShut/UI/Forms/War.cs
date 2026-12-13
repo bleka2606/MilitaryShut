@@ -51,6 +51,7 @@ namespace MilitaryShut.UI.Forms
         {
             engine.CurrentPlayer.SelectedBrigade = BrigadeType.TankBrigade;
             UpdateBrigadePreview();
+            UpdateUI();
         }
 
         private void pnlHealthBar_Paint(object sender, PaintEventArgs e)
@@ -79,18 +80,21 @@ namespace MilitaryShut.UI.Forms
         {
             engine.CurrentPlayer.SelectedBrigade = BrigadeType.PlaneBrigade;
             UpdateBrigadePreview();
+            UpdateUI();
         }
 
         private void BrigadeBtnDrone_Click(object sender, EventArgs e)
         {
             engine.CurrentPlayer.SelectedBrigade = BrigadeType.DroneBrigade;
             UpdateBrigadePreview();
+            UpdateUI();
         }
 
         private void BrigadeBtnStromtroopers_Click(object sender, EventArgs e)
         {
             engine.CurrentPlayer.SelectedBrigade = BrigadeType.StormTroopers;
             UpdateBrigadePreview();
+            UpdateUI();
         }
 
         private void roundTimer_Tick(object sender, EventArgs e)
@@ -193,8 +197,48 @@ namespace MilitaryShut.UI.Forms
             var p = engine.CurrentPlayer;
             var en = engine.CurrentEnemy;
 
-            lblPoints.Text = p.Points.ToString();
+            // 1. Визначаємо бонуси від обраної бригади для попереднього перегляду
+            double bonusHp = 0;
+            double bonusMove = 0;
+            double bonusStr = 0;
 
+            switch (p.SelectedBrigade)
+            {
+                case BrigadeType.TankBrigade:
+                    bonusHp = 15;
+                    bonusStr = 25;
+                    break;
+                case BrigadeType.PlaneBrigade:
+                    bonusHp = 5;
+                    bonusMove = 15;
+                    bonusStr = 10;
+                    break;
+                case BrigadeType.DroneBrigade:
+                    bonusHp = 5;
+                    bonusMove = 25;
+                    bonusStr = 10;
+                    break;
+                case BrigadeType.StormTroopers:
+                    bonusStr = 5;
+                    break;
+            }
+
+            // 2. Оновлюємо шкали ГРАВЦЯ (з урахуванням бонусів обраної бригади)
+            UpdateStatBar(p.CurrentHealth, p.MaxHealth, pnlPlayerHpBg, pnlPlayerHpBar, PlayerHpBarLbl, bonusHp);
+            UpdateStatBar(p.CurrentMovement, p.MaxMovement, pnlPlayerMovementBg, pnlPlayerMovementBar, PlayerMovementBarLbl, bonusMove);
+            UpdateStatBar(p.CurrentStrength, p.MaxStrength, pnlPlayerStrengthBg, pnlPlayerStrengthBar, PlayerStrengthBarLbl, bonusStr);
+            UpdateStatBar(p.CurrentDefence, p.MaxDefence, pnlPlayerDefenceBg, pnlPlayerDefenceBar, PlayerDefenceBarLbl);
+
+            // 3. Оновлюємо шкали ВОРОГА
+            UpdateStatBar(en.CurrentHealth, en.MaxHealth, pnlEnemyHpBg, pnlEnemyHpBar, EnemyHpBarLbl);
+            UpdateStatBar(en.CurrentMovement, en.MaxMovement, pnlEnemyMovementBg, pnlEnemyMovementBar, EnemyMovementBarLbl);
+            UpdateStatBar(en.CurrentStrength, en.MaxStrength, pnlEnemyStrengthBg, pnlEnemyStrengthBar, EnemyStrengthBarLbl);
+            UpdateStatBar(en.CurrentDefence, en.MaxDefence, pnlEnemyDefenceBg, pnlEnemyDefenceBar, EnemyDefenceBarLbl);
+
+            // 4. Очки бригад біля зірочки
+            lblPoints.Text = $"{p.Points} / {p.MaxPoints}";
+
+            // 5. Доступність кнопок бригад
             BrigadeBtnTank.Enabled = !engine.IsBattleOver && p.Points >= 25;
             BrigadeBtnPlane.Enabled = !engine.IsBattleOver && p.Points >= 20;
             BrigadeBtnDrone.Enabled = !engine.IsBattleOver && p.Points >= 15;
@@ -245,6 +289,30 @@ namespace MilitaryShut.UI.Forms
         }
 
         private void pnlPlayerHpBar_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void UpdateStatBar(double current, double max, Panel bgPanel, Panel fillPanel, Label textLabel, double bonus = 0)
+        {
+            if (max <= 0) max = 1;
+
+            if (textLabel != null)
+            {
+                if (bonus > 0)
+                    textLabel.Text = $"{Math.Round(current)} (+{bonus}) / {Math.Round(max)}";
+                else
+                    textLabel.Text = $"{Math.Round(current)} / {Math.Round(max)}";
+            }
+
+            double percent = (current + bonus) / max;
+            if (percent < 0) percent = 0;
+            if (percent > 1) percent = 1;
+
+            fillPanel.Width = (int)(bgPanel.Width * percent);
+        }
+
+        private void label2_Click(object sender, EventArgs e)
         {
 
         }

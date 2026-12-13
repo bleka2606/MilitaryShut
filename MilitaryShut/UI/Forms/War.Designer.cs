@@ -38,13 +38,30 @@
             this.pictureBox4 = new System.Windows.Forms.PictureBox();
             this.pictureBox5 = new System.Windows.Forms.PictureBox();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.label2 = new System.Windows.Forms.Label();
+            this.pnlEnemyDefenceBg = new System.Windows.Forms.Panel();
+            this.pnlEnemyDefenceBar = new System.Windows.Forms.Panel();
+            this.pnlEnemyStrengthBg = new System.Windows.Forms.Panel();
+            this.pnlEnemyStrengthBar = new System.Windows.Forms.Panel();
+            this.pnlEnemyMovementBg = new System.Windows.Forms.Panel();
+            this.pnlEnemyMovementBar = new System.Windows.Forms.Panel();
+            this.pnlEnemyHpBg = new System.Windows.Forms.Panel();
+            this.pnlEnemyHpBar = new System.Windows.Forms.Panel();
+            this.pnlPlayerDefenceBg = new System.Windows.Forms.Panel();
+            this.pnlPlayerDefenceBar = new System.Windows.Forms.Panel();
+            this.pnlPlayerStrengthBg = new System.Windows.Forms.Panel();
+            this.pnlPlayerStrengthBar = new System.Windows.Forms.Panel();
+            this.pnlPlayerMovementBg = new System.Windows.Forms.Panel();
+            this.pnlPlayerMovementBar = new System.Windows.Forms.Panel();
+            this.lblPoints = new System.Windows.Forms.Label();
+            this.lblBattleInfo = new System.Windows.Forms.Label();
+            this.pictureBox11 = new System.Windows.Forms.PictureBox();
+            this.PlayerHpBarLbl = new System.Windows.Forms.Label();
             this.RtbLog = new System.Windows.Forms.RichTextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.BtnEnd = new System.Windows.Forms.Button();
             this.pnlPlayerHpBg = new System.Windows.Forms.Panel();
             this.pnlPlayerHpBar = new System.Windows.Forms.Panel();
-            this.pnlHealthText = new System.Windows.Forms.Label();
+            this.EnemyHpBarLbl = new System.Windows.Forms.Label();
             this.BtnAttack = new System.Windows.Forms.Button();
             this.pictureBox10 = new System.Windows.Forms.PictureBox();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
@@ -53,28 +70,25 @@
             this.pictureBox7 = new System.Windows.Forms.PictureBox();
             this.pictureBox6 = new System.Windows.Forms.PictureBox();
             this.roundTimer = new System.Windows.Forms.Timer(this.components);
-            this.pictureBox11 = new System.Windows.Forms.PictureBox();
-            this.lblBattleInfo = new System.Windows.Forms.Label();
-            this.lblPoints = new System.Windows.Forms.Label();
-            this.panel7 = new System.Windows.Forms.Panel();
-            this.panel8 = new System.Windows.Forms.Panel();
-            this.panel6 = new System.Windows.Forms.Panel();
-            this.panel9 = new System.Windows.Forms.Panel();
-            this.panel5 = new System.Windows.Forms.Panel();
-            this.panel10 = new System.Windows.Forms.Panel();
-            this.panel11 = new System.Windows.Forms.Panel();
-            this.panel12 = new System.Windows.Forms.Panel();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.panel13 = new System.Windows.Forms.Panel();
-            this.panel3 = new System.Windows.Forms.Panel();
-            this.panel14 = new System.Windows.Forms.Panel();
-            this.panel4 = new System.Windows.Forms.Panel();
-            this.panel15 = new System.Windows.Forms.Panel();
+            this.PlayerMovementBarLbl = new System.Windows.Forms.Label();
+            this.PlayerStrengthBarLbl = new System.Windows.Forms.Label();
+            this.PlayerDefenceBarLbl = new System.Windows.Forms.Label();
+            this.EnemyMovementBarLbl = new System.Windows.Forms.Label();
+            this.EnemyStrengthBarLbl = new System.Windows.Forms.Label();
+            this.EnemyDefenceBarLbl = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).BeginInit();
             this.panel1.SuspendLayout();
+            this.pnlEnemyDefenceBg.SuspendLayout();
+            this.pnlEnemyStrengthBg.SuspendLayout();
+            this.pnlEnemyMovementBg.SuspendLayout();
+            this.pnlEnemyHpBg.SuspendLayout();
+            this.pnlPlayerDefenceBg.SuspendLayout();
+            this.pnlPlayerStrengthBg.SuspendLayout();
+            this.pnlPlayerMovementBg.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox11)).BeginInit();
             this.pnlPlayerHpBg.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox10)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
@@ -82,14 +96,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox8)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox7)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox11)).BeginInit();
-            this.panel7.SuspendLayout();
-            this.panel6.SuspendLayout();
-            this.panel5.SuspendLayout();
-            this.panel11.SuspendLayout();
-            this.panel2.SuspendLayout();
-            this.panel3.SuspendLayout();
-            this.panel4.SuspendLayout();
             this.SuspendLayout();
             // 
             // BrigadeBtnTank
@@ -168,7 +174,7 @@
             this.pictureBox2.ErrorImage = null;
             this.pictureBox2.Image = global::MilitaryShut.Properties.Resources.StenghtIcon;
             this.pictureBox2.InitialImage = global::MilitaryShut.Properties.Resources.HealthIcon1;
-            this.pictureBox2.Location = new System.Drawing.Point(12, 514);
+            this.pictureBox2.Location = new System.Drawing.Point(11, 514);
             this.pictureBox2.Margin = new System.Windows.Forms.Padding(4);
             this.pictureBox2.Name = "pictureBox2";
             this.pictureBox2.Size = new System.Drawing.Size(53, 39);
@@ -204,22 +210,28 @@
             // 
             this.panel1.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.panel1.BackColor = System.Drawing.Color.Transparent;
-            this.panel1.Controls.Add(this.panel4);
-            this.panel1.Controls.Add(this.panel3);
-            this.panel1.Controls.Add(this.panel2);
-            this.panel1.Controls.Add(this.panel11);
-            this.panel1.Controls.Add(this.panel5);
-            this.panel1.Controls.Add(this.panel6);
-            this.panel1.Controls.Add(this.panel7);
+            this.panel1.Controls.Add(this.EnemyDefenceBarLbl);
+            this.panel1.Controls.Add(this.EnemyStrengthBarLbl);
+            this.panel1.Controls.Add(this.EnemyMovementBarLbl);
+            this.panel1.Controls.Add(this.PlayerDefenceBarLbl);
+            this.panel1.Controls.Add(this.PlayerStrengthBarLbl);
+            this.panel1.Controls.Add(this.PlayerMovementBarLbl);
+            this.panel1.Controls.Add(this.pnlEnemyDefenceBg);
+            this.panel1.Controls.Add(this.pnlEnemyStrengthBg);
+            this.panel1.Controls.Add(this.pnlEnemyMovementBg);
+            this.panel1.Controls.Add(this.pnlEnemyHpBg);
+            this.panel1.Controls.Add(this.pnlPlayerDefenceBg);
+            this.panel1.Controls.Add(this.pnlPlayerStrengthBg);
+            this.panel1.Controls.Add(this.pnlPlayerMovementBg);
             this.panel1.Controls.Add(this.lblPoints);
             this.panel1.Controls.Add(this.lblBattleInfo);
             this.panel1.Controls.Add(this.pictureBox11);
-            this.panel1.Controls.Add(this.label2);
+            this.panel1.Controls.Add(this.PlayerHpBarLbl);
             this.panel1.Controls.Add(this.RtbLog);
             this.panel1.Controls.Add(this.label1);
             this.panel1.Controls.Add(this.BtnEnd);
             this.panel1.Controls.Add(this.pnlPlayerHpBg);
-            this.panel1.Controls.Add(this.pnlHealthText);
+            this.panel1.Controls.Add(this.EnemyHpBarLbl);
             this.panel1.Controls.Add(this.BtnAttack);
             this.panel1.Controls.Add(this.pictureBox10);
             this.panel1.Controls.Add(this.pictureBox1);
@@ -241,16 +253,181 @@
             this.panel1.TabIndex = 20;
             this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
             // 
-            // label2
+            // pnlEnemyDefenceBg
             // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label2.ForeColor = System.Drawing.Color.White;
-            this.label2.Location = new System.Drawing.Point(185, 385);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(87, 20);
-            this.label2.TabIndex = 39;
-            this.label2.Text = "100 / 100";
+            this.pnlEnemyDefenceBg.BackColor = System.Drawing.Color.Black;
+            this.pnlEnemyDefenceBg.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlEnemyDefenceBg.Controls.Add(this.pnlEnemyDefenceBar);
+            this.pnlEnemyDefenceBg.Location = new System.Drawing.Point(906, 578);
+            this.pnlEnemyDefenceBg.Name = "pnlEnemyDefenceBg";
+            this.pnlEnemyDefenceBg.Size = new System.Drawing.Size(200, 16);
+            this.pnlEnemyDefenceBg.TabIndex = 36;
+            // 
+            // pnlEnemyDefenceBar
+            // 
+            this.pnlEnemyDefenceBar.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.pnlEnemyDefenceBar.BackColor = System.Drawing.Color.Green;
+            this.pnlEnemyDefenceBar.Location = new System.Drawing.Point(3, 0);
+            this.pnlEnemyDefenceBar.Name = "pnlEnemyDefenceBar";
+            this.pnlEnemyDefenceBar.Size = new System.Drawing.Size(192, 15);
+            this.pnlEnemyDefenceBar.TabIndex = 35;
+            // 
+            // pnlEnemyStrengthBg
+            // 
+            this.pnlEnemyStrengthBg.BackColor = System.Drawing.Color.Black;
+            this.pnlEnemyStrengthBg.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlEnemyStrengthBg.Controls.Add(this.pnlEnemyStrengthBar);
+            this.pnlEnemyStrengthBg.Location = new System.Drawing.Point(908, 519);
+            this.pnlEnemyStrengthBg.Name = "pnlEnemyStrengthBg";
+            this.pnlEnemyStrengthBg.Size = new System.Drawing.Size(200, 16);
+            this.pnlEnemyStrengthBg.TabIndex = 36;
+            // 
+            // pnlEnemyStrengthBar
+            // 
+            this.pnlEnemyStrengthBar.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.pnlEnemyStrengthBar.BackColor = System.Drawing.Color.Gray;
+            this.pnlEnemyStrengthBar.Location = new System.Drawing.Point(3, 0);
+            this.pnlEnemyStrengthBar.Name = "pnlEnemyStrengthBar";
+            this.pnlEnemyStrengthBar.Size = new System.Drawing.Size(192, 15);
+            this.pnlEnemyStrengthBar.TabIndex = 35;
+            // 
+            // pnlEnemyMovementBg
+            // 
+            this.pnlEnemyMovementBg.BackColor = System.Drawing.Color.Black;
+            this.pnlEnemyMovementBg.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlEnemyMovementBg.Controls.Add(this.pnlEnemyMovementBar);
+            this.pnlEnemyMovementBg.Location = new System.Drawing.Point(908, 458);
+            this.pnlEnemyMovementBg.Name = "pnlEnemyMovementBg";
+            this.pnlEnemyMovementBg.Size = new System.Drawing.Size(200, 16);
+            this.pnlEnemyMovementBg.TabIndex = 36;
+            // 
+            // pnlEnemyMovementBar
+            // 
+            this.pnlEnemyMovementBar.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.pnlEnemyMovementBar.BackColor = System.Drawing.Color.RoyalBlue;
+            this.pnlEnemyMovementBar.Location = new System.Drawing.Point(3, 0);
+            this.pnlEnemyMovementBar.Name = "pnlEnemyMovementBar";
+            this.pnlEnemyMovementBar.Size = new System.Drawing.Size(192, 15);
+            this.pnlEnemyMovementBar.TabIndex = 35;
+            // 
+            // pnlEnemyHpBg
+            // 
+            this.pnlEnemyHpBg.BackColor = System.Drawing.Color.Black;
+            this.pnlEnemyHpBg.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlEnemyHpBg.Controls.Add(this.pnlEnemyHpBar);
+            this.pnlEnemyHpBg.Location = new System.Drawing.Point(910, 408);
+            this.pnlEnemyHpBg.Name = "pnlEnemyHpBg";
+            this.pnlEnemyHpBg.Size = new System.Drawing.Size(200, 16);
+            this.pnlEnemyHpBg.TabIndex = 36;
+            // 
+            // pnlEnemyHpBar
+            // 
+            this.pnlEnemyHpBar.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.pnlEnemyHpBar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.pnlEnemyHpBar.Location = new System.Drawing.Point(3, 0);
+            this.pnlEnemyHpBar.Name = "pnlEnemyHpBar";
+            this.pnlEnemyHpBar.Size = new System.Drawing.Size(192, 15);
+            this.pnlEnemyHpBar.TabIndex = 35;
+            // 
+            // pnlPlayerDefenceBg
+            // 
+            this.pnlPlayerDefenceBg.BackColor = System.Drawing.Color.Black;
+            this.pnlPlayerDefenceBg.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlPlayerDefenceBg.Controls.Add(this.pnlPlayerDefenceBar);
+            this.pnlPlayerDefenceBg.Location = new System.Drawing.Point(72, 578);
+            this.pnlPlayerDefenceBg.Name = "pnlPlayerDefenceBg";
+            this.pnlPlayerDefenceBg.Size = new System.Drawing.Size(200, 16);
+            this.pnlPlayerDefenceBg.TabIndex = 36;
+            // 
+            // pnlPlayerDefenceBar
+            // 
+            this.pnlPlayerDefenceBar.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.pnlPlayerDefenceBar.BackColor = System.Drawing.Color.Green;
+            this.pnlPlayerDefenceBar.Location = new System.Drawing.Point(3, 0);
+            this.pnlPlayerDefenceBar.Name = "pnlPlayerDefenceBar";
+            this.pnlPlayerDefenceBar.Size = new System.Drawing.Size(192, 15);
+            this.pnlPlayerDefenceBar.TabIndex = 35;
+            // 
+            // pnlPlayerStrengthBg
+            // 
+            this.pnlPlayerStrengthBg.BackColor = System.Drawing.Color.Black;
+            this.pnlPlayerStrengthBg.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlPlayerStrengthBg.Controls.Add(this.pnlPlayerStrengthBar);
+            this.pnlPlayerStrengthBg.Location = new System.Drawing.Point(72, 519);
+            this.pnlPlayerStrengthBg.Name = "pnlPlayerStrengthBg";
+            this.pnlPlayerStrengthBg.Size = new System.Drawing.Size(200, 16);
+            this.pnlPlayerStrengthBg.TabIndex = 36;
+            // 
+            // pnlPlayerStrengthBar
+            // 
+            this.pnlPlayerStrengthBar.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.pnlPlayerStrengthBar.BackColor = System.Drawing.Color.DimGray;
+            this.pnlPlayerStrengthBar.Location = new System.Drawing.Point(3, 0);
+            this.pnlPlayerStrengthBar.Name = "pnlPlayerStrengthBar";
+            this.pnlPlayerStrengthBar.Size = new System.Drawing.Size(192, 15);
+            this.pnlPlayerStrengthBar.TabIndex = 35;
+            // 
+            // pnlPlayerMovementBg
+            // 
+            this.pnlPlayerMovementBg.BackColor = System.Drawing.Color.Black;
+            this.pnlPlayerMovementBg.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlPlayerMovementBg.Controls.Add(this.pnlPlayerMovementBar);
+            this.pnlPlayerMovementBg.Location = new System.Drawing.Point(72, 458);
+            this.pnlPlayerMovementBg.Name = "pnlPlayerMovementBg";
+            this.pnlPlayerMovementBg.Size = new System.Drawing.Size(200, 16);
+            this.pnlPlayerMovementBg.TabIndex = 43;
+            // 
+            // pnlPlayerMovementBar
+            // 
+            this.pnlPlayerMovementBar.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.pnlPlayerMovementBar.BackColor = System.Drawing.Color.RoyalBlue;
+            this.pnlPlayerMovementBar.Location = new System.Drawing.Point(3, 0);
+            this.pnlPlayerMovementBar.Name = "pnlPlayerMovementBar";
+            this.pnlPlayerMovementBar.Size = new System.Drawing.Size(192, 15);
+            this.pnlPlayerMovementBar.TabIndex = 35;
+            // 
+            // lblPoints
+            // 
+            this.lblPoints.AutoSize = true;
+            this.lblPoints.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.lblPoints.ForeColor = System.Drawing.Color.White;
+            this.lblPoints.Location = new System.Drawing.Point(104, 661);
+            this.lblPoints.Name = "lblPoints";
+            this.lblPoints.Size = new System.Drawing.Size(72, 25);
+            this.lblPoints.TabIndex = 42;
+            this.lblPoints.Text = "Points";
+            // 
+            // lblBattleInfo
+            // 
+            this.lblBattleInfo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lblBattleInfo.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.lblBattleInfo.ForeColor = System.Drawing.Color.White;
+            this.lblBattleInfo.Location = new System.Drawing.Point(327, 408);
+            this.lblBattleInfo.Name = "lblBattleInfo";
+            this.lblBattleInfo.Size = new System.Drawing.Size(521, 204);
+            this.lblBattleInfo.TabIndex = 41;
+            this.lblBattleInfo.Click += new System.EventHandler(this.label3_Click);
+            // 
+            // pictureBox11
+            // 
+            this.pictureBox11.Image = global::MilitaryShut.Properties.Resources.PointIcon;
+            this.pictureBox11.Location = new System.Drawing.Point(11, 640);
+            this.pictureBox11.Name = "pictureBox11";
+            this.pictureBox11.Size = new System.Drawing.Size(74, 58);
+            this.pictureBox11.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox11.TabIndex = 40;
+            this.pictureBox11.TabStop = false;
+            // 
+            // PlayerHpBarLbl
+            // 
+            this.PlayerHpBarLbl.AutoSize = true;
+            this.PlayerHpBarLbl.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.PlayerHpBarLbl.ForeColor = System.Drawing.Color.White;
+            this.PlayerHpBarLbl.Location = new System.Drawing.Point(72, 385);
+            this.PlayerHpBarLbl.Name = "PlayerHpBarLbl";
+            this.PlayerHpBarLbl.Size = new System.Drawing.Size(87, 20);
+            this.PlayerHpBarLbl.TabIndex = 39;
+            this.PlayerHpBarLbl.Text = "100 / 100";
             // 
             // RtbLog
             // 
@@ -306,16 +483,16 @@
             this.pnlPlayerHpBar.TabIndex = 35;
             this.pnlPlayerHpBar.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlPlayerHpBar_Paint);
             // 
-            // pnlHealthText
+            // EnemyHpBarLbl
             // 
-            this.pnlHealthText.AutoSize = true;
-            this.pnlHealthText.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.pnlHealthText.ForeColor = System.Drawing.Color.White;
-            this.pnlHealthText.Location = new System.Drawing.Point(906, 385);
-            this.pnlHealthText.Name = "pnlHealthText";
-            this.pnlHealthText.Size = new System.Drawing.Size(87, 20);
-            this.pnlHealthText.TabIndex = 35;
-            this.pnlHealthText.Text = "100 / 100";
+            this.EnemyHpBarLbl.AutoSize = true;
+            this.EnemyHpBarLbl.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.EnemyHpBarLbl.ForeColor = System.Drawing.Color.White;
+            this.EnemyHpBarLbl.Location = new System.Drawing.Point(1015, 385);
+            this.EnemyHpBarLbl.Name = "EnemyHpBarLbl";
+            this.EnemyHpBarLbl.Size = new System.Drawing.Size(87, 20);
+            this.EnemyHpBarLbl.TabIndex = 35;
+            this.EnemyHpBarLbl.Text = "100 / 100";
             // 
             // BtnAttack
             // 
@@ -416,169 +593,72 @@
             this.roundTimer.Interval = 900;
             this.roundTimer.Tick += new System.EventHandler(this.roundTimer_Tick);
             // 
-            // pictureBox11
+            // PlayerMovementBarLbl
             // 
-            this.pictureBox11.Image = global::MilitaryShut.Properties.Resources.PointIcon;
-            this.pictureBox11.Location = new System.Drawing.Point(11, 640);
-            this.pictureBox11.Name = "pictureBox11";
-            this.pictureBox11.Size = new System.Drawing.Size(74, 58);
-            this.pictureBox11.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox11.TabIndex = 40;
-            this.pictureBox11.TabStop = false;
+            this.PlayerMovementBarLbl.AutoSize = true;
+            this.PlayerMovementBarLbl.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.PlayerMovementBarLbl.ForeColor = System.Drawing.Color.White;
+            this.PlayerMovementBarLbl.Location = new System.Drawing.Point(72, 435);
+            this.PlayerMovementBarLbl.Name = "PlayerMovementBarLbl";
+            this.PlayerMovementBarLbl.Size = new System.Drawing.Size(87, 20);
+            this.PlayerMovementBarLbl.TabIndex = 44;
+            this.PlayerMovementBarLbl.Text = "100 / 100";
+            this.PlayerMovementBarLbl.Click += new System.EventHandler(this.label2_Click);
             // 
-            // lblBattleInfo
+            // PlayerStrengthBarLbl
             // 
-            this.lblBattleInfo.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.lblBattleInfo.ForeColor = System.Drawing.Color.White;
-            this.lblBattleInfo.Location = new System.Drawing.Point(327, 408);
-            this.lblBattleInfo.Name = "lblBattleInfo";
-            this.lblBattleInfo.Size = new System.Drawing.Size(521, 204);
-            this.lblBattleInfo.TabIndex = 41;
-            this.lblBattleInfo.Click += new System.EventHandler(this.label3_Click);
+            this.PlayerStrengthBarLbl.AutoSize = true;
+            this.PlayerStrengthBarLbl.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.PlayerStrengthBarLbl.ForeColor = System.Drawing.Color.White;
+            this.PlayerStrengthBarLbl.Location = new System.Drawing.Point(72, 496);
+            this.PlayerStrengthBarLbl.Name = "PlayerStrengthBarLbl";
+            this.PlayerStrengthBarLbl.Size = new System.Drawing.Size(87, 20);
+            this.PlayerStrengthBarLbl.TabIndex = 45;
+            this.PlayerStrengthBarLbl.Text = "100 / 100";
             // 
-            // lblPoints
+            // PlayerDefenceBarLbl
             // 
-            this.lblPoints.AutoSize = true;
-            this.lblPoints.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.lblPoints.ForeColor = System.Drawing.Color.White;
-            this.lblPoints.Location = new System.Drawing.Point(104, 661);
-            this.lblPoints.Name = "lblPoints";
-            this.lblPoints.Size = new System.Drawing.Size(64, 25);
-            this.lblPoints.TabIndex = 42;
-            this.lblPoints.Text = "label3";
+            this.PlayerDefenceBarLbl.AutoSize = true;
+            this.PlayerDefenceBarLbl.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.PlayerDefenceBarLbl.ForeColor = System.Drawing.Color.White;
+            this.PlayerDefenceBarLbl.Location = new System.Drawing.Point(72, 555);
+            this.PlayerDefenceBarLbl.Name = "PlayerDefenceBarLbl";
+            this.PlayerDefenceBarLbl.Size = new System.Drawing.Size(87, 20);
+            this.PlayerDefenceBarLbl.TabIndex = 46;
+            this.PlayerDefenceBarLbl.Text = "100 / 100";
             // 
-            // panel7
+            // EnemyMovementBarLbl
             // 
-            this.panel7.BackColor = System.Drawing.Color.Black;
-            this.panel7.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel7.Controls.Add(this.panel8);
-            this.panel7.Location = new System.Drawing.Point(72, 458);
-            this.panel7.Name = "panel7";
-            this.panel7.Size = new System.Drawing.Size(200, 16);
-            this.panel7.TabIndex = 43;
+            this.EnemyMovementBarLbl.AutoSize = true;
+            this.EnemyMovementBarLbl.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.EnemyMovementBarLbl.ForeColor = System.Drawing.Color.White;
+            this.EnemyMovementBarLbl.Location = new System.Drawing.Point(1015, 435);
+            this.EnemyMovementBarLbl.Name = "EnemyMovementBarLbl";
+            this.EnemyMovementBarLbl.Size = new System.Drawing.Size(87, 20);
+            this.EnemyMovementBarLbl.TabIndex = 47;
+            this.EnemyMovementBarLbl.Text = "100 / 100";
             // 
-            // panel8
+            // EnemyStrengthBarLbl
             // 
-            this.panel8.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.panel8.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.panel8.Location = new System.Drawing.Point(3, 0);
-            this.panel8.Name = "panel8";
-            this.panel8.Size = new System.Drawing.Size(192, 15);
-            this.panel8.TabIndex = 35;
+            this.EnemyStrengthBarLbl.AutoSize = true;
+            this.EnemyStrengthBarLbl.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.EnemyStrengthBarLbl.ForeColor = System.Drawing.Color.White;
+            this.EnemyStrengthBarLbl.Location = new System.Drawing.Point(1015, 496);
+            this.EnemyStrengthBarLbl.Name = "EnemyStrengthBarLbl";
+            this.EnemyStrengthBarLbl.Size = new System.Drawing.Size(87, 20);
+            this.EnemyStrengthBarLbl.TabIndex = 48;
+            this.EnemyStrengthBarLbl.Text = "100 / 100";
             // 
-            // panel6
+            // EnemyDefenceBarLbl
             // 
-            this.panel6.BackColor = System.Drawing.Color.Black;
-            this.panel6.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel6.Controls.Add(this.panel9);
-            this.panel6.Location = new System.Drawing.Point(72, 519);
-            this.panel6.Name = "panel6";
-            this.panel6.Size = new System.Drawing.Size(200, 16);
-            this.panel6.TabIndex = 36;
-            // 
-            // panel9
-            // 
-            this.panel9.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.panel9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.panel9.Location = new System.Drawing.Point(3, 0);
-            this.panel9.Name = "panel9";
-            this.panel9.Size = new System.Drawing.Size(192, 15);
-            this.panel9.TabIndex = 35;
-            // 
-            // panel5
-            // 
-            this.panel5.BackColor = System.Drawing.Color.Black;
-            this.panel5.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel5.Controls.Add(this.panel10);
-            this.panel5.Location = new System.Drawing.Point(72, 578);
-            this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(200, 16);
-            this.panel5.TabIndex = 36;
-            // 
-            // panel10
-            // 
-            this.panel10.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.panel10.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.panel10.Location = new System.Drawing.Point(3, 0);
-            this.panel10.Name = "panel10";
-            this.panel10.Size = new System.Drawing.Size(192, 15);
-            this.panel10.TabIndex = 35;
-            // 
-            // panel11
-            // 
-            this.panel11.BackColor = System.Drawing.Color.Black;
-            this.panel11.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel11.Controls.Add(this.panel12);
-            this.panel11.Location = new System.Drawing.Point(910, 408);
-            this.panel11.Name = "panel11";
-            this.panel11.Size = new System.Drawing.Size(200, 16);
-            this.panel11.TabIndex = 36;
-            // 
-            // panel12
-            // 
-            this.panel12.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.panel12.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.panel12.Location = new System.Drawing.Point(3, 0);
-            this.panel12.Name = "panel12";
-            this.panel12.Size = new System.Drawing.Size(192, 15);
-            this.panel12.TabIndex = 35;
-            // 
-            // panel2
-            // 
-            this.panel2.BackColor = System.Drawing.Color.Black;
-            this.panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel2.Controls.Add(this.panel13);
-            this.panel2.Location = new System.Drawing.Point(908, 458);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(200, 16);
-            this.panel2.TabIndex = 36;
-            // 
-            // panel13
-            // 
-            this.panel13.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.panel13.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.panel13.Location = new System.Drawing.Point(3, 0);
-            this.panel13.Name = "panel13";
-            this.panel13.Size = new System.Drawing.Size(192, 15);
-            this.panel13.TabIndex = 35;
-            // 
-            // panel3
-            // 
-            this.panel3.BackColor = System.Drawing.Color.Black;
-            this.panel3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel3.Controls.Add(this.panel14);
-            this.panel3.Location = new System.Drawing.Point(908, 519);
-            this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(200, 16);
-            this.panel3.TabIndex = 36;
-            // 
-            // panel14
-            // 
-            this.panel14.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.panel14.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.panel14.Location = new System.Drawing.Point(3, 0);
-            this.panel14.Name = "panel14";
-            this.panel14.Size = new System.Drawing.Size(192, 15);
-            this.panel14.TabIndex = 35;
-            // 
-            // panel4
-            // 
-            this.panel4.BackColor = System.Drawing.Color.Black;
-            this.panel4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel4.Controls.Add(this.panel15);
-            this.panel4.Location = new System.Drawing.Point(906, 578);
-            this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(200, 16);
-            this.panel4.TabIndex = 36;
-            // 
-            // panel15
-            // 
-            this.panel15.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.panel15.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.panel15.Location = new System.Drawing.Point(3, 0);
-            this.panel15.Name = "panel15";
-            this.panel15.Size = new System.Drawing.Size(192, 15);
-            this.panel15.TabIndex = 35;
+            this.EnemyDefenceBarLbl.AutoSize = true;
+            this.EnemyDefenceBarLbl.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.EnemyDefenceBarLbl.ForeColor = System.Drawing.Color.White;
+            this.EnemyDefenceBarLbl.Location = new System.Drawing.Point(1015, 555);
+            this.EnemyDefenceBarLbl.Name = "EnemyDefenceBarLbl";
+            this.EnemyDefenceBarLbl.Size = new System.Drawing.Size(87, 20);
+            this.EnemyDefenceBarLbl.TabIndex = 49;
+            this.EnemyDefenceBarLbl.Text = "100 / 100";
             // 
             // War
             // 
@@ -597,6 +677,14 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
+            this.pnlEnemyDefenceBg.ResumeLayout(false);
+            this.pnlEnemyStrengthBg.ResumeLayout(false);
+            this.pnlEnemyMovementBg.ResumeLayout(false);
+            this.pnlEnemyHpBg.ResumeLayout(false);
+            this.pnlPlayerDefenceBg.ResumeLayout(false);
+            this.pnlPlayerStrengthBg.ResumeLayout(false);
+            this.pnlPlayerMovementBg.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox11)).EndInit();
             this.pnlPlayerHpBg.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox10)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
@@ -604,14 +692,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox8)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox7)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox11)).EndInit();
-            this.panel7.ResumeLayout(false);
-            this.panel6.ResumeLayout(false);
-            this.panel5.ResumeLayout(false);
-            this.panel11.ResumeLayout(false);
-            this.panel2.ResumeLayout(false);
-            this.panel3.ResumeLayout(false);
-            this.panel4.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -634,30 +714,36 @@
         private System.Windows.Forms.PictureBox pictureBox6;
         private System.Windows.Forms.PictureBox pictureBox10;
         private System.Windows.Forms.Button BtnAttack;
-        private System.Windows.Forms.Label pnlHealthText;
+        private System.Windows.Forms.Label EnemyHpBarLbl;
         private System.Windows.Forms.Button BtnEnd;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.RichTextBox RtbLog;
-        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label PlayerHpBarLbl;
         private System.Windows.Forms.Panel pnlPlayerHpBg;
         private System.Windows.Forms.Panel pnlPlayerHpBar;
         private System.Windows.Forms.Timer roundTimer;
         private System.Windows.Forms.Label lblBattleInfo;
         private System.Windows.Forms.PictureBox pictureBox11;
         private System.Windows.Forms.Label lblPoints;
-        private System.Windows.Forms.Panel panel4;
-        private System.Windows.Forms.Panel panel15;
-        private System.Windows.Forms.Panel panel3;
-        private System.Windows.Forms.Panel panel14;
-        private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.Panel panel13;
-        private System.Windows.Forms.Panel panel11;
-        private System.Windows.Forms.Panel panel12;
-        private System.Windows.Forms.Panel panel5;
-        private System.Windows.Forms.Panel panel10;
-        private System.Windows.Forms.Panel panel6;
-        private System.Windows.Forms.Panel panel9;
-        private System.Windows.Forms.Panel panel7;
-        private System.Windows.Forms.Panel panel8;
+        private System.Windows.Forms.Panel pnlEnemyDefenceBg;
+        private System.Windows.Forms.Panel pnlEnemyDefenceBar;
+        private System.Windows.Forms.Panel pnlEnemyStrengthBg;
+        private System.Windows.Forms.Panel pnlEnemyStrengthBar;
+        private System.Windows.Forms.Panel pnlEnemyMovementBg;
+        private System.Windows.Forms.Panel pnlEnemyMovementBar;
+        private System.Windows.Forms.Panel pnlEnemyHpBg;
+        private System.Windows.Forms.Panel pnlEnemyHpBar;
+        private System.Windows.Forms.Panel pnlPlayerDefenceBg;
+        private System.Windows.Forms.Panel pnlPlayerDefenceBar;
+        private System.Windows.Forms.Panel pnlPlayerStrengthBg;
+        private System.Windows.Forms.Panel pnlPlayerStrengthBar;
+        private System.Windows.Forms.Panel pnlPlayerMovementBg;
+        private System.Windows.Forms.Panel pnlPlayerMovementBar;
+        private System.Windows.Forms.Label PlayerDefenceBarLbl;
+        private System.Windows.Forms.Label PlayerStrengthBarLbl;
+        private System.Windows.Forms.Label PlayerMovementBarLbl;
+        private System.Windows.Forms.Label EnemyDefenceBarLbl;
+        private System.Windows.Forms.Label EnemyStrengthBarLbl;
+        private System.Windows.Forms.Label EnemyMovementBarLbl;
     }
 }
