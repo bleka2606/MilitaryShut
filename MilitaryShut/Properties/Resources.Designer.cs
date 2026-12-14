@@ -143,6 +143,16 @@ namespace MilitaryShut.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap DroneBrigadeShop {
+            get {
+                object obj = ResourceManager.GetObject("DroneBrigadeShop", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap EnemyLogo {
             get {
                 object obj = ResourceManager.GetObject("EnemyLogo", resourceCulture);
@@ -193,6 +203,16 @@ namespace MilitaryShut.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap PlaneBrigadeShop {
+            get {
+                object obj = ResourceManager.GetObject("PlaneBrigadeShop", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap PointIcon {
             get {
                 object obj = ResourceManager.GetObject("PointIcon", resourceCulture);
@@ -206,6 +226,26 @@ namespace MilitaryShut.Properties {
         internal static System.Drawing.Bitmap StenghtIcon {
             get {
                 object obj = ResourceManager.GetObject("StenghtIcon", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap StormtroopersShop {
+            get {
+                object obj = ResourceManager.GetObject("StormtroopersShop", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap TankBrigadeShop {
+            get {
+                object obj = ResourceManager.GetObject("TankBrigadeShop", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

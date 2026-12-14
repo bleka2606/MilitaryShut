@@ -114,5 +114,10 @@ namespace MilitaryShut.Forms
                 buyBtn.Enabled = GameState.SharedBudget >= cost;
             }
         }
+
+        private void label5_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

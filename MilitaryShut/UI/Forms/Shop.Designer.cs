@@ -32,6 +32,22 @@
             this.btnTankPurchase = new System.Windows.Forms.Button();
             this.lblTankBrigade = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.panel9 = new System.Windows.Forms.Panel();
+            this.panel8 = new System.Windows.Forms.Panel();
+            this.panel7 = new System.Windows.Forms.Panel();
+            this.label4 = new System.Windows.Forms.Label();
+            this.label3 = new System.Windows.Forms.Label();
+            this.label1 = new System.Windows.Forms.Label();
+            this.lblStormtroopersMoney = new System.Windows.Forms.Label();
+            this.pictureBox9 = new System.Windows.Forms.PictureBox();
+            this.lblDroneBrigadeMoney = new System.Windows.Forms.Label();
+            this.pictureBox8 = new System.Windows.Forms.PictureBox();
+            this.lblPlaneBrigadeMoney = new System.Windows.Forms.Label();
+            this.pictureBox7 = new System.Windows.Forms.PictureBox();
+            this.lblTankBrigadeMoney = new System.Windows.Forms.Label();
+            this.pictureBox6 = new System.Windows.Forms.PictureBox();
+            this.lblBudget = new System.Windows.Forms.Label();
+            this.panel6 = new System.Windows.Forms.Panel();
             this.pictureBox5 = new System.Windows.Forms.PictureBox();
             this.panel5 = new System.Windows.Forms.Panel();
             this.pictureBox4 = new System.Windows.Forms.PictureBox();
@@ -48,26 +64,17 @@
             this.label2 = new System.Windows.Forms.Label();
             this.lblPlaneBrigade = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.panel6 = new System.Windows.Forms.Panel();
-            this.lblBudget = new System.Windows.Forms.Label();
-            this.pictureBox6 = new System.Windows.Forms.PictureBox();
-            this.lblTankBrigadeMoney = new System.Windows.Forms.Label();
-            this.lblPlaneBrigadeMoney = new System.Windows.Forms.Label();
-            this.pictureBox7 = new System.Windows.Forms.PictureBox();
-            this.lblDroneBrigadeMoney = new System.Windows.Forms.Label();
-            this.pictureBox8 = new System.Windows.Forms.PictureBox();
-            this.lblStormtroopersMoney = new System.Windows.Forms.Label();
-            this.pictureBox9 = new System.Windows.Forms.PictureBox();
+            this.label5 = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox9)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox8)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox7)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox7)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox8)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox9)).BeginInit();
             this.SuspendLayout();
             // 
             // button1
@@ -107,6 +114,13 @@
             // 
             this.panel1.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.panel1.BackColor = System.Drawing.Color.Transparent;
+            this.panel1.Controls.Add(this.label5);
+            this.panel1.Controls.Add(this.panel9);
+            this.panel1.Controls.Add(this.panel8);
+            this.panel1.Controls.Add(this.panel7);
+            this.panel1.Controls.Add(this.label4);
+            this.panel1.Controls.Add(this.label3);
+            this.panel1.Controls.Add(this.label1);
             this.panel1.Controls.Add(this.lblStormtroopersMoney);
             this.panel1.Controls.Add(this.pictureBox9);
             this.panel1.Controls.Add(this.lblDroneBrigadeMoney);
@@ -141,10 +155,176 @@
             this.panel1.Size = new System.Drawing.Size(1185, 856);
             this.panel1.TabIndex = 3;
             // 
+            // panel9
+            // 
+            this.panel9.BackColor = System.Drawing.Color.Transparent;
+            this.panel9.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel9.Location = new System.Drawing.Point(917, 83);
+            this.panel9.Name = "panel9";
+            this.panel9.Size = new System.Drawing.Size(10, 86);
+            this.panel9.TabIndex = 9;
+            // 
+            // panel8
+            // 
+            this.panel8.BackColor = System.Drawing.Color.Transparent;
+            this.panel8.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel8.Location = new System.Drawing.Point(755, 83);
+            this.panel8.Name = "panel8";
+            this.panel8.Size = new System.Drawing.Size(10, 86);
+            this.panel8.TabIndex = 8;
+            // 
+            // panel7
+            // 
+            this.panel7.BackColor = System.Drawing.Color.Transparent;
+            this.panel7.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel7.Location = new System.Drawing.Point(212, 83);
+            this.panel7.Name = "panel7";
+            this.panel7.Size = new System.Drawing.Size(10, 86);
+            this.panel7.TabIndex = 7;
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label4.ForeColor = System.Drawing.Color.White;
+            this.label4.Location = new System.Drawing.Point(332, 128);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(293, 32);
+            this.label4.TabIndex = 22;
+            this.label4.Text = "(на данний момент)";
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label3.ForeColor = System.Drawing.Color.White;
+            this.label3.Location = new System.Drawing.Point(799, 107);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(78, 32);
+            this.label3.TabIndex = 21;
+            this.label3.Text = "Ціна";
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label1.ForeColor = System.Drawing.Color.White;
+            this.label1.Location = new System.Drawing.Point(314, 89);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(346, 32);
+            this.label1.TabIndex = 20;
+            this.label1.Text = "Додаткова сила бригад\r\n";
+            // 
+            // lblStormtroopersMoney
+            // 
+            this.lblStormtroopersMoney.AutoSize = true;
+            this.lblStormtroopersMoney.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.lblStormtroopersMoney.ForeColor = System.Drawing.Color.White;
+            this.lblStormtroopersMoney.Location = new System.Drawing.Point(841, 646);
+            this.lblStormtroopersMoney.Name = "lblStormtroopersMoney";
+            this.lblStormtroopersMoney.Size = new System.Drawing.Size(235, 25);
+            this.lblStormtroopersMoney.TabIndex = 19;
+            this.lblStormtroopersMoney.Text = "lblStormtroopersMoney";
+            // 
+            // pictureBox9
+            // 
+            this.pictureBox9.Image = global::MilitaryShut.Properties.Resources.BudgetIcon;
+            this.pictureBox9.Location = new System.Drawing.Point(782, 641);
+            this.pictureBox9.Name = "pictureBox9";
+            this.pictureBox9.Size = new System.Drawing.Size(64, 41);
+            this.pictureBox9.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox9.TabIndex = 18;
+            this.pictureBox9.TabStop = false;
+            // 
+            // lblDroneBrigadeMoney
+            // 
+            this.lblDroneBrigadeMoney.AutoSize = true;
+            this.lblDroneBrigadeMoney.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.lblDroneBrigadeMoney.ForeColor = System.Drawing.Color.White;
+            this.lblDroneBrigadeMoney.Location = new System.Drawing.Point(841, 507);
+            this.lblDroneBrigadeMoney.Name = "lblDroneBrigadeMoney";
+            this.lblDroneBrigadeMoney.Size = new System.Drawing.Size(231, 25);
+            this.lblDroneBrigadeMoney.TabIndex = 17;
+            this.lblDroneBrigadeMoney.Text = "lblDroneBrigadeMoney";
+            // 
+            // pictureBox8
+            // 
+            this.pictureBox8.Image = global::MilitaryShut.Properties.Resources.BudgetIcon;
+            this.pictureBox8.Location = new System.Drawing.Point(782, 502);
+            this.pictureBox8.Name = "pictureBox8";
+            this.pictureBox8.Size = new System.Drawing.Size(64, 41);
+            this.pictureBox8.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox8.TabIndex = 16;
+            this.pictureBox8.TabStop = false;
+            // 
+            // lblPlaneBrigadeMoney
+            // 
+            this.lblPlaneBrigadeMoney.AutoSize = true;
+            this.lblPlaneBrigadeMoney.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.lblPlaneBrigadeMoney.ForeColor = System.Drawing.Color.White;
+            this.lblPlaneBrigadeMoney.Location = new System.Drawing.Point(841, 370);
+            this.lblPlaneBrigadeMoney.Name = "lblPlaneBrigadeMoney";
+            this.lblPlaneBrigadeMoney.Size = new System.Drawing.Size(228, 25);
+            this.lblPlaneBrigadeMoney.TabIndex = 15;
+            this.lblPlaneBrigadeMoney.Text = "lblPlaneBrigadeMoney";
+            // 
+            // pictureBox7
+            // 
+            this.pictureBox7.Image = global::MilitaryShut.Properties.Resources.BudgetIcon;
+            this.pictureBox7.Location = new System.Drawing.Point(782, 365);
+            this.pictureBox7.Name = "pictureBox7";
+            this.pictureBox7.Size = new System.Drawing.Size(64, 41);
+            this.pictureBox7.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox7.TabIndex = 14;
+            this.pictureBox7.TabStop = false;
+            // 
+            // lblTankBrigadeMoney
+            // 
+            this.lblTankBrigadeMoney.AutoSize = true;
+            this.lblTankBrigadeMoney.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.lblTankBrigadeMoney.ForeColor = System.Drawing.Color.White;
+            this.lblTankBrigadeMoney.Location = new System.Drawing.Point(841, 234);
+            this.lblTankBrigadeMoney.Name = "lblTankBrigadeMoney";
+            this.lblTankBrigadeMoney.Size = new System.Drawing.Size(222, 25);
+            this.lblTankBrigadeMoney.TabIndex = 13;
+            this.lblTankBrigadeMoney.Text = "lblTankBrigadeMoney";
+            // 
+            // pictureBox6
+            // 
+            this.pictureBox6.Image = global::MilitaryShut.Properties.Resources.BudgetIcon;
+            this.pictureBox6.Location = new System.Drawing.Point(782, 229);
+            this.pictureBox6.Name = "pictureBox6";
+            this.pictureBox6.Size = new System.Drawing.Size(64, 41);
+            this.pictureBox6.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox6.TabIndex = 12;
+            this.pictureBox6.TabStop = false;
+            this.pictureBox6.Click += new System.EventHandler(this.pictureBox6_Click);
+            // 
+            // lblBudget
+            // 
+            this.lblBudget.AutoSize = true;
+            this.lblBudget.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.lblBudget.ForeColor = System.Drawing.Color.White;
+            this.lblBudget.Location = new System.Drawing.Point(1075, 107);
+            this.lblBudget.Name = "lblBudget";
+            this.lblBudget.Size = new System.Drawing.Size(144, 32);
+            this.lblBudget.TabIndex = 11;
+            this.lblBudget.Text = "lblBudget";
+            this.lblBudget.Click += new System.EventHandler(this.label6_Click);
+            // 
+            // panel6
+            // 
+            this.panel6.BackColor = System.Drawing.Color.Transparent;
+            this.panel6.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel6.Location = new System.Drawing.Point(11, 175);
+            this.panel6.Name = "panel6";
+            this.panel6.Size = new System.Drawing.Size(1161, 10);
+            this.panel6.TabIndex = 6;
+            // 
             // pictureBox5
             // 
             this.pictureBox5.Image = global::MilitaryShut.Properties.Resources.BudgetIcon;
-            this.pictureBox5.Location = new System.Drawing.Point(14, 89);
+            this.pictureBox5.Location = new System.Drawing.Point(962, 89);
             this.pictureBox5.Name = "pictureBox5";
             this.pictureBox5.Size = new System.Drawing.Size(107, 71);
             this.pictureBox5.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -162,9 +342,11 @@
             // 
             // pictureBox4
             // 
-            this.pictureBox4.Location = new System.Drawing.Point(46, 623);
+            this.pictureBox4.Image = global::MilitaryShut.Properties.Resources.StormtroopersShop;
+            this.pictureBox4.Location = new System.Drawing.Point(14, 608);
             this.pictureBox4.Name = "pictureBox4";
-            this.pictureBox4.Size = new System.Drawing.Size(157, 76);
+            this.pictureBox4.Size = new System.Drawing.Size(189, 91);
+            this.pictureBox4.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox4.TabIndex = 8;
             this.pictureBox4.TabStop = false;
             // 
@@ -189,9 +371,11 @@
             // 
             // pictureBox3
             // 
-            this.pictureBox3.Location = new System.Drawing.Point(46, 484);
+            this.pictureBox3.Image = global::MilitaryShut.Properties.Resources.DroneBrigadeShop;
+            this.pictureBox3.Location = new System.Drawing.Point(14, 469);
             this.pictureBox3.Name = "pictureBox3";
-            this.pictureBox3.Size = new System.Drawing.Size(157, 76);
+            this.pictureBox3.Size = new System.Drawing.Size(189, 91);
+            this.pictureBox3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox3.TabIndex = 8;
             this.pictureBox3.TabStop = false;
             // 
@@ -227,9 +411,11 @@
             // 
             // pictureBox2
             // 
-            this.pictureBox2.Location = new System.Drawing.Point(46, 347);
+            this.pictureBox2.Image = global::MilitaryShut.Properties.Resources.PlaneBrigadeShop;
+            this.pictureBox2.Location = new System.Drawing.Point(11, 332);
             this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(157, 76);
+            this.pictureBox2.Size = new System.Drawing.Size(192, 91);
+            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox2.TabIndex = 8;
             this.pictureBox2.TabStop = false;
             // 
@@ -288,117 +474,25 @@
             // 
             // pictureBox1
             // 
-            this.pictureBox1.Location = new System.Drawing.Point(46, 211);
+            this.pictureBox1.Image = global::MilitaryShut.Properties.Resources.TankBrigadeShop;
+            this.pictureBox1.Location = new System.Drawing.Point(14, 191);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(157, 76);
+            this.pictureBox1.Size = new System.Drawing.Size(189, 96);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox1.TabIndex = 3;
             this.pictureBox1.TabStop = false;
             // 
-            // panel6
+            // label5
             // 
-            this.panel6.BackColor = System.Drawing.Color.Transparent;
-            this.panel6.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel6.Location = new System.Drawing.Point(11, 175);
-            this.panel6.Name = "panel6";
-            this.panel6.Size = new System.Drawing.Size(1161, 10);
-            this.panel6.TabIndex = 6;
-            // 
-            // lblBudget
-            // 
-            this.lblBudget.AutoSize = true;
-            this.lblBudget.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.lblBudget.ForeColor = System.Drawing.Color.White;
-            this.lblBudget.Location = new System.Drawing.Point(127, 107);
-            this.lblBudget.Name = "lblBudget";
-            this.lblBudget.Size = new System.Drawing.Size(144, 32);
-            this.lblBudget.TabIndex = 11;
-            this.lblBudget.Text = "lblBudget";
-            this.lblBudget.Click += new System.EventHandler(this.label6_Click);
-            // 
-            // pictureBox6
-            // 
-            this.pictureBox6.Image = global::MilitaryShut.Properties.Resources.BudgetIcon;
-            this.pictureBox6.Location = new System.Drawing.Point(782, 229);
-            this.pictureBox6.Name = "pictureBox6";
-            this.pictureBox6.Size = new System.Drawing.Size(64, 41);
-            this.pictureBox6.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox6.TabIndex = 12;
-            this.pictureBox6.TabStop = false;
-            this.pictureBox6.Click += new System.EventHandler(this.pictureBox6_Click);
-            // 
-            // lblTankBrigadeMoney
-            // 
-            this.lblTankBrigadeMoney.AutoSize = true;
-            this.lblTankBrigadeMoney.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.lblTankBrigadeMoney.ForeColor = System.Drawing.Color.White;
-            this.lblTankBrigadeMoney.Location = new System.Drawing.Point(841, 234);
-            this.lblTankBrigadeMoney.Name = "lblTankBrigadeMoney";
-            this.lblTankBrigadeMoney.Size = new System.Drawing.Size(222, 25);
-            this.lblTankBrigadeMoney.TabIndex = 13;
-            this.lblTankBrigadeMoney.Text = "lblTankBrigadeMoney";
-            // 
-            // lblPlaneBrigadeMoney
-            // 
-            this.lblPlaneBrigadeMoney.AutoSize = true;
-            this.lblPlaneBrigadeMoney.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.lblPlaneBrigadeMoney.ForeColor = System.Drawing.Color.White;
-            this.lblPlaneBrigadeMoney.Location = new System.Drawing.Point(841, 370);
-            this.lblPlaneBrigadeMoney.Name = "lblPlaneBrigadeMoney";
-            this.lblPlaneBrigadeMoney.Size = new System.Drawing.Size(228, 25);
-            this.lblPlaneBrigadeMoney.TabIndex = 15;
-            this.lblPlaneBrigadeMoney.Text = "lblPlaneBrigadeMoney";
-            // 
-            // pictureBox7
-            // 
-            this.pictureBox7.Image = global::MilitaryShut.Properties.Resources.BudgetIcon;
-            this.pictureBox7.Location = new System.Drawing.Point(782, 365);
-            this.pictureBox7.Name = "pictureBox7";
-            this.pictureBox7.Size = new System.Drawing.Size(64, 41);
-            this.pictureBox7.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox7.TabIndex = 14;
-            this.pictureBox7.TabStop = false;
-            // 
-            // lblDroneBrigadeMoney
-            // 
-            this.lblDroneBrigadeMoney.AutoSize = true;
-            this.lblDroneBrigadeMoney.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.lblDroneBrigadeMoney.ForeColor = System.Drawing.Color.White;
-            this.lblDroneBrigadeMoney.Location = new System.Drawing.Point(841, 507);
-            this.lblDroneBrigadeMoney.Name = "lblDroneBrigadeMoney";
-            this.lblDroneBrigadeMoney.Size = new System.Drawing.Size(231, 25);
-            this.lblDroneBrigadeMoney.TabIndex = 17;
-            this.lblDroneBrigadeMoney.Text = "lblDroneBrigadeMoney";
-            // 
-            // pictureBox8
-            // 
-            this.pictureBox8.Image = global::MilitaryShut.Properties.Resources.BudgetIcon;
-            this.pictureBox8.Location = new System.Drawing.Point(782, 502);
-            this.pictureBox8.Name = "pictureBox8";
-            this.pictureBox8.Size = new System.Drawing.Size(64, 41);
-            this.pictureBox8.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox8.TabIndex = 16;
-            this.pictureBox8.TabStop = false;
-            // 
-            // lblStormtroopersMoney
-            // 
-            this.lblStormtroopersMoney.AutoSize = true;
-            this.lblStormtroopersMoney.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.lblStormtroopersMoney.ForeColor = System.Drawing.Color.White;
-            this.lblStormtroopersMoney.Location = new System.Drawing.Point(841, 646);
-            this.lblStormtroopersMoney.Name = "lblStormtroopersMoney";
-            this.lblStormtroopersMoney.Size = new System.Drawing.Size(235, 25);
-            this.lblStormtroopersMoney.TabIndex = 19;
-            this.lblStormtroopersMoney.Text = "lblStormtroopersMoney";
-            // 
-            // pictureBox9
-            // 
-            this.pictureBox9.Image = global::MilitaryShut.Properties.Resources.BudgetIcon;
-            this.pictureBox9.Location = new System.Drawing.Point(782, 641);
-            this.pictureBox9.Name = "pictureBox9";
-            this.pictureBox9.Size = new System.Drawing.Size(64, 41);
-            this.pictureBox9.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox9.TabIndex = 18;
-            this.pictureBox9.TabStop = false;
+            this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label5.ForeColor = System.Drawing.Color.White;
+            this.label5.Location = new System.Drawing.Point(34, 107);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(130, 32);
+            this.label5.TabIndex = 23;
+            this.label5.Text = "Бригади";
+            this.label5.Click += new System.EventHandler(this.label5_Click);
             // 
             // Shop
             // 
@@ -412,15 +506,15 @@
             this.Load += new System.EventHandler(this.Shop_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox9)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox8)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox7)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox7)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox8)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox9)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -457,5 +551,12 @@
         private System.Windows.Forms.PictureBox pictureBox8;
         private System.Windows.Forms.Label lblPlaneBrigadeMoney;
         private System.Windows.Forms.PictureBox pictureBox7;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Panel panel7;
+        private System.Windows.Forms.Panel panel8;
+        private System.Windows.Forms.Panel panel9;
+        private System.Windows.Forms.Label label5;
     }
 }

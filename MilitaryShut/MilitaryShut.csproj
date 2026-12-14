@@ -159,7 +159,11 @@
     <Content Include="Resources\BackGround.png" />
     <Content Include="Resources\BudgetIcon.png" />
     <Content Include="Resources\DefenceIcon.png" />
+    <Content Include="Resources\DroneBrigadeShop.png" />
     <Content Include="Resources\EnemyLogo.png" />
+    <Content Include="Resources\PlaneBrigadeShop.png" />
+    <Content Include="Resources\StormtroopersShop.png" />
+    <Content Include="Resources\TankBrigadeShop.png" />
     <Content Include="UI\Picture\1gvardiuckabrugada.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
