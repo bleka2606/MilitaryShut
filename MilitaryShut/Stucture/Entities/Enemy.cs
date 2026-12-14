@@ -38,17 +38,17 @@ namespace MilitaryShut.Entities
 
             string[] enemyNames =
             {
-                "Штурмовий батальйон злих",
-                "Механізована бригада негадяїв",
-                "Танкова рота розбійників",
-                "Тактична група <<Зльо>> "
+                "Штурмовий батальйон Zлих",
+                "Механізована бригада негадяїV",
+                "Танкова рота роZбійникіV",
+                "Тактична група <<Zльо>> "
             };
             string randomName = enemyNames[rnd.Next(enemyNames.Length)];
 
             return new Enemy(randomName, playerLevel, hp, move, str, def, intel, startPoints: 25);
         }
 
-        // іішка
+        // enemy AI 
         public BrigadeType ChooseBrigade()
         {
             if (CurrentHealth < MaxHealth * 0.5 && Points >= 25)
