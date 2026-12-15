@@ -56,7 +56,7 @@ namespace MilitaryShut
 
             pictureBox2.Image = Image.FromFile(Path.Combine(picture, "1st_Azov_Corps_Insignia_-_First_Version (1).png"));
 
-            pictureBox3.Image = Image.FromFile(Path.Combine(picture, "425 (1).jpg"));
+            pictureBox3.Image = Image.FromFile(Path.Combine(picture, "425 (1).png"));
         }
 
         private void Form1_FormClosed_1(object sender, FormClosedEventArgs e)
